@@ -1,0 +1,21 @@
+{
+  "name": "tanqib",
+  "version": "0.1.0",
+  "description": "تنقيب: تطبيق توثيق الحفريات الأثرية",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/noto-kufi-arabic": "^5.3.1",
+    "jsqr": "^1.4.0",
+    "qrcodejs": "^1.0.0"
+  },
+  "private": true
+}

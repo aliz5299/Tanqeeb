@@ -1,0 +1,6 @@
+{
+  "appId": "app.tanqib.field",
+  "appName": "تنقيب",
+  "webDir": "www",
+  "android": { "adjustMarginsForEdgeToEdge": "force", "backgroundColor": "#2A2018" }
+}
