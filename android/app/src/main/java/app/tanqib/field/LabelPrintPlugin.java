@@ -72,4 +72,33 @@ public class LabelPrintPlugin extends Plugin {
             call.reject("Share failed: " + e.getMessage());
         }
     }
+    /** Saves a file the page made (base64) and offers it to other apps: Files, Drive, email, WhatsApp. */
+    @PluginMethod
+    public void shareFile(PluginCall call) {
+        String data = call.getString("data");
+        String name = call.getString("name", "tanqib.txt");
+        String mime = call.getString("mime", "application/octet-stream");
+        if (data == null || data.isEmpty()) { call.reject("No file data"); return; }
+        try {
+            String clean = name.replaceAll("[\\\\/:*?\"<>|]", "_");
+            File dir = new File(getContext().getCacheDir(), "exports");
+            if (!dir.exists()) dir.mkdirs();
+            File f = new File(dir, clean);
+            try (FileOutputStream out = new FileOutputStream(f)) {
+                out.write(Base64.decode(data, Base64.DEFAULT));
+            }
+            Uri uri = FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType(mime);
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.putExtra(Intent.EXTRA_TITLE, clean);
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent chooser = Intent.createChooser(send, call.getString("title", "Export"));
+            chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getActivity().startActivity(chooser);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("Export failed: " + e.getMessage());
+        }
+    }
 }
