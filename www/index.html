@@ -342,6 +342,58 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
 }
 @media (prefers-reduced-motion:no-preference){.feat,.chip span{transition:background .12s,border-color .12s}}
 </style>
+<style>
+/* roles, approval, tablet PIN, log, drone */
+body[data-role="spec"] #tab-sup,body[data-role="spec"] #tab-att,body[data-role="spec"] #tab-setup,body[data-role="read"] #tab-sup,body[data-role="read"] #tab-att,body[data-role="read"] #tab-setup{display:none}
+#scanTop{display:none}body[data-role="spec"] #scanTop{display:inline-flex}
+body[data-ro="1"] #addFeat,body[data-ro="1"] .reuse,body[data-ro="1"] .bin form,body[data-ro="1"] .grid [data-del],body[data-ro="1"] .save .btn,body[data-ro="1"] .grid [data-cam],body[data-ro="1"] .grid .filebtn,body[data-ro="1"] .grid [data-sk],
+body[data-lock="1"] .bin form,body[data-lock="1"] .grid [data-del],body[data-lock="1"] .save .btn,body[data-lock="1"] .grid [data-cam],body[data-lock="1"] .grid .filebtn,body[data-lock="1"] .grid [data-sk]{display:none!important}
+body[data-role="read"] #cust button,body[data-role="read"] #lcGrab{display:none!important}
+.ronote{flex-basis:100%;margin:0;padding:9px 12px;border-radius:8px;background:#F6E7C1;color:#5C3E00;font-weight:500;font-size:14px}
+.tag.pend{background:#F6E7C1;color:#6B4700}.tag.ret{background:var(--warn-soft);color:var(--warn)}.tag.apok{background:#DDEFE2;color:var(--ok)}
+.lmode{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.lmode button{flex:1;min-height:46px;border:0;background:transparent;font:inherit;font-weight:600;color:var(--ink-2);cursor:pointer}
+.lmode button[aria-pressed="true"]{background:var(--survey);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:50vh;overflow:auto}
+.tile{min-height:66px;border:1px solid var(--line);border-radius:10px;background:var(--field);font:inherit;text-align:start;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;color:var(--ink)}
+.tile b{font-size:16px}.tile span{font-size:12.5px;color:var(--ink-2)}.tile:disabled{opacity:.5;cursor:not-allowed}
+.tiles .empty{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:14px}
+.pinbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pinbox>b{font-size:19px}
+.dots{display:flex;gap:16px;direction:ltr}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--survey)}.dots i.on{background:var(--survey)}
+.pad{display:grid;grid-template-columns:repeat(3,74px);gap:10px;direction:ltr}
+.pad button{height:62px;border-radius:12px;border:1px solid var(--line);background:var(--field);font:inherit;font-size:24px;font-weight:600;color:var(--ink);cursor:pointer}
+.pad button:active{background:var(--survey-soft)}.pad .del{font-size:16px}
+.pinbox .err{min-height:1.2em;margin:0}
+table.perm{width:100%;border-collapse:collapse;font-size:14px}
+table.perm th,table.perm td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:start;vertical-align:top}
+table.perm th{font-size:13px;color:var(--ink-2);font-weight:600}
+.apl,.logl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.apl li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;background:var(--field)}
+.apl li.empty,.logl li.empty{display:block;color:var(--ink-2);border:1px dashed var(--line);border-radius:10px;padding:12px;background:none}
+.apw{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 260px}.apw>span{font-size:13px;color:var(--ink-2)}.apw small{font-size:13px;color:var(--warn)}
+.apb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.apb input{min-height:42px;width:170px}.apb .btn{min-height:42px;padding:0 14px}
+.logl{gap:0;max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.logl li{display:grid;grid-template-columns:130px 150px 1fr;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.logl li:last-child{border-bottom:0}.logl time{color:var(--ink-2);font-size:12.5px}
+@media(max-width:620px){.logl li{grid-template-columns:1fr 1fr}.logl li span{grid-column:1/-1}}
+body:not([data-view="dr"]) .dronev{display:none}
+body[data-view="dr"] .grid,body[data-view="dr"] .save,body[data-view="dr"] .note{display:none}
+.dronev{display:grid;grid-template-columns:minmax(300px,390px) 1fr;gap:16px;padding:16px;align-items:start}
+.drstage{position:sticky;top:12px;background:#1d1610;border-radius:12px;min-height:60vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.drstage canvas{display:block;max-width:100%;max-height:86vh}.drstage.pick canvas{cursor:crosshair;outline:3px solid #D0021B;outline-offset:-3px}
+.drstage .hint{color:#E9DCC6;padding:24px;text-align:center;max-width:36ch}
+.drnote{margin:0;font-size:13.5px;color:var(--ink-2)}
+.drpts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.drpts li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px}
+.drpts li>b{width:28px;height:28px;border-radius:50%;background:var(--ink-2);color:#fff;display:grid;place-items:center;font-size:14px}
+.drpts li.done>b{background:var(--ok)}.drpts li.on{border-color:#D0021B;box-shadow:0 0 0 2px #D0021B inset}
+.drpts select{min-height:42px;flex:1 1 110px}.drpts .btn{min-height:42px;padding:0 12px;flex:1 1 100%}
+.drun{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;max-height:340px;overflow:auto}
+.drun li{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--field)}
+.drun li>span{flex:1 1 140px;font-weight:600;font-size:14px}.drun li small{font-size:12.5px;color:var(--ink-2)}.drun li.ok small{color:var(--ok)}.drun li.on{outline:2px solid #D0021B}
+@media(max-width:860px){.dronev{grid-template-columns:1fr;padding:10px}.drstage{order:-1;position:relative;top:0;min-height:40vh}}
+</style>
 <script src="lib/qrcode.min.js"></script>
 <script src="lib/jsQR.js"></script>
 </head>
@@ -352,6 +404,8 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
     <div class="lang" role="group" aria-label="اللغة"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></div>
     <h1 id="lg-t" data-ic="trowel">تنقيب</h1>
     <p>سجل دخولك لتفتح حفريتك. التطبيق يعرف عملك من قائمة أعضاء البعثة ويفتح شاشتك. هذا نموذج للتجربة، ولا تُحفظ كلمة المرور.</p>
+    <div class="lmode" role="group" aria-label="طريقة الدخول"><button type="button" data-lm="acc" aria-pressed="true">حساب شخصي</button><button type="button" data-lm="tab" aria-pressed="false">تابلت مشترك</button></div>
+    <div id="lmAcc">
     <form id="loginForm" novalidate>
       <div class="fld"><label for="u-name">الاسم أو رقم الجوال أو البريد</label><input type="text" id="u-name" autocomplete="username"></div>
       <div class="fld"><label for="u-pass">كلمة المرور</label><input type="password" id="u-pass" autocomplete="off"></div>
@@ -359,6 +413,14 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
       <p class="err" id="loginErr" role="alert"></p>
       <button class="btn" type="submit">دخول</button>
     </form>
+    </div>
+    <div id="lmTab" hidden>
+      <p style="margin:0 0 10px;color:var(--ink-2);font-size:14.5px">المس اسمك ثم اكتب رمزك المكون من 4 أرقام.</p>
+      <div class="tiles" id="pinNames"></div>
+      <div class="pinbox" id="pinBox" hidden><b id="pinWho"></b><div class="dots" id="pinDots" aria-hidden="true"></div>
+        <div class="pad" id="pinPad"><button type="button" data-pd="1">1</button><button type="button" data-pd="2">2</button><button type="button" data-pd="3">3</button><button type="button" data-pd="4">4</button><button type="button" data-pd="5">5</button><button type="button" data-pd="6">6</button><button type="button" data-pd="7">7</button><button type="button" data-pd="8">8</button><button type="button" data-pd="9">9</button><button type="button" class="del" data-pd="del" aria-label="امسح رقماً">⌫</button><button type="button" data-pd="0">0</button><span></span></div>
+        <p class="err" id="pinErr" role="alert"></p><button type="button" id="pinBack" style="min-height:44px;border:0;background:none;font:inherit;font-weight:600;color:var(--survey);text-decoration:underline;cursor:pointer">رجوع للأسماء</button></div>
+    </div>
   </div>
 </section>
 
@@ -377,6 +439,7 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
   <div class="brand" data-ic="trowel">تنقيب</div>
   <nav class="tabs" aria-label="شاشات التطبيق"><a href="#my-square" id="tab-mine" data-ic="square">مربعي</a><a href="#site-map" id="tab-map" data-ic="map">خريطة الموقع</a><a href="#report" id="tab-report" data-ic="report">التقرير اليومي</a><a href="#square-report" id="tab-rep" data-ic="doc">التقارير</a><a href="#supervisor" id="tab-sup" data-ic="team">لوحة المشرف</a><a href="#attendance" id="tab-att" data-ic="cal">التحضير</a><a href="#project-setup" id="tab-setup" data-ic="sliders">بيانات المشروع</a><a href="#work" class="out" data-ic="swap">نوع العمل</a><a href="#login" class="out" id="tab-out" data-ic="exit">خروج</a></nav>
   <div style="flex:1"></div>
+  <button class="btn ghost" type="button" id="scanTop" data-ic="qr" style="min-height:40px">مسح بطاقة</button>
   <span class="who" id="who"></span>
   <div class="lang" role="group" aria-label="اللغة"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></div>
   <button class="net" id="net" type="button"><i></i><span id="netTxt">غير متصل</span></button>
@@ -400,6 +463,7 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
       <button type="button" class="btn ghost" id="featLbl" data-ic="print" style="min-height:44px">بطاقة الظاهرة</button>
       <button type="button" class="btn ghost" data-board="1" data-ic="camera" style="min-height:44px">لوحة التصوير</button>
       <p>الموقع والموسم والمربع والتاريخ الهجري تُكتب تلقائياً.</p>
+      <p class="ronote" id="roNote" hidden></p>
     <div class="ctx" style="flex-basis:100%">
     <span>الموقع <b id="cx-site"></b></span>
     <span>الموسم <b id="cx-season"></b></span>
@@ -524,6 +588,7 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
         <li><button type="button" data-open="H-10"><b class="ltr">H-10</b><small>بطاقة مجموعة واحدة، معدن</small></button></li>
       </ul>
       <p id="mapMsg" role="status" style="margin:0;font-size:14px;color:var(--ink-2)"></p>
+      <a class="btn" href="#drone" id="drLink" data-ic="camera" style="background:var(--survey);border-color:var(--survey);text-decoration:none">صورة الدرون</a>
     </div>
     <details class="adj">
       <summary>ضبط الشبكة على الصورة</summary>
@@ -552,6 +617,25 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
     <div id="gridBox"></div>
     <p class="hint" id="bgHint">هنا تظهر الصورة الفضائية في التطبيق. للتجربة، ارفع صورة للموقع من ضبط الشبكة.</p>
   </div>
+</section>
+
+<section class="dronev" aria-labelledby="dr-t">
+  <div class="panel">
+    <div class="form-head"><h1 id="dr-t">صورة الدرون</h1><p>ارفع الصورة الجوية للموقع، وطابق أربعة أركان من الشبكة، فيرسم التطبيق عليها المربعات والظواهر والمعثورات.</p></div>
+    <div class="sec"><h3>1. الصورة <small>أفضلها صورة جوية مصححة من دمج صور الدرون</small></h3>
+      <label class="filebtn" style="flex-direction:row">اختر صورة الدرون<input type="file" id="drIn" accept="image/*"></label>
+      <p id="drInfo" class="drnote"></p></div>
+    <div class="sec"><h3>2. مطابقة الشبكة <small>اختر أربعة أركان تراها على الأرض، ثم المسها على الصورة</small></h3>
+      <ol class="drpts" id="drPts"></ol>
+      <p id="drMsg" role="status" class="drnote" style="font-weight:500;color:var(--ink)"></p></div>
+    <div class="sec"><h3>3. ما يُرسم على الصورة</h3><div class="chips" id="drOpts"></div></div>
+    <div class="sec"><h3>4. مواضع الظواهر والمعثورات</h3>
+      <p class="drnote">ما له إحداثيات شمال وشرق يُرسم في مكانه وحده، إذا أُدخلت نقطة أصل الشبكة في بيانات المشروع، وهي الركن الشمالي الغربي لأول مربع. وما ليس له إحداثيات، المسه هنا ثم المس مكانه على الصورة.</p>
+      <ul class="drun" id="drUn"></ul></div>
+    <div class="sec"><div class="mrow" style="justify-content:flex-start"><button class="btn" type="button" id="drSave" data-ic="share" style="background:var(--survey);border-color:var(--survey)">حفظ الصورة أو إرسالها</button><button class="btn ghost" type="button" id="drPrint" data-ic="print">طباعة</button></div>
+      <p id="drOut" role="status" class="drnote"></p></div>
+  </div>
+  <div class="drstage" id="drStage"><canvas id="drC" hidden></canvas><p class="hint" id="drHint">هنا تظهر صورة الدرون. اختر الصورة من الخطوة الأولى.</p></div>
 </section>
 
 <section class="setup" aria-labelledby="st-t">
@@ -611,12 +695,19 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
       <h3>البعثة الأثرية <small>اسم العضو، ومقابله عمله ورقم جواله أو بريده</small></h3>
       <form id="memForm" class="row" novalidate>
         <div class="fld"><label for="mb-name">اسم العضو</label><input type="text" id="mb-name"></div>
-        <div class="fld"><label for="mb-role">العمل</label><select id="mb-role"><option>مشرف البعثة</option><option>نائب المشرف</option><option selected>باحث منقّب</option><option>مسجل</option><option>مصور</option><option>رسام</option><option>مرمم</option><option>طالب متدرب</option><option>سائق</option><option>دعم لوجستي</option></select></div>
+        <div class="fld"><label for="mb-role">العمل</label><select id="mb-role"><option>مشرف البعثة</option><option>نائب المشرف</option><option selected>باحث منقّب</option><option>مسجل</option><option>مصور</option><option>رسام</option><option>مرمم</option><option>طالب متدرب</option><option>مراجع، اطلاع فقط</option><option>سائق</option><option>دعم لوجستي</option></select></div>
         <div class="fld"><label for="mb-tel">رقم الجوال</label><input type="text" inputmode="tel" id="mb-tel" class="ltr" placeholder="05xxxxxxxx"></div>
         <div class="fld"><label for="mb-mail">البريد الإلكتروني</label><input type="text" inputmode="email" id="mb-mail" class="ltr" placeholder="name@example.com"></div>
+        <div class="fld"><label for="mb-pin">رمز التابلت</label><input type="text" inputmode="numeric" maxlength="4" id="mb-pin" class="ltr" placeholder="أربعة أرقام" autocomplete="off"></div>
         <div class="fld"><span class="lb">&nbsp;</span><button class="btn ghost" type="submit" id="mb-submit" style="min-height:46px">إضافة عضو</button></div>
       </form>
+      <p class="err" id="mbErr" role="alert" style="margin:0"></p>
       <ul class="members" id="members"></ul>
+    </div>
+    <div class="sec">
+      <h3>الصلاحيات واعتماد السجلات <small>من عمل العضو في البعثة</small></h3>
+      <div class="fld"><span class="lb">ما يحتاج اعتماد المشرف</span><div class="chips"><label class="chip"><input type="radio" name="appr" id="ap-trn" value="trn"><span>سجلات المتدربين فقط</span></label><label class="chip"><input type="radio" name="appr" id="ap-all" value="all"><span>كل سجلات المنقّبين والمتدربين</span></label><label class="chip"><input type="radio" name="appr" id="ap-none" value="none"><span>بلا اعتماد</span></label></div></div>
+      <div style="overflow-x:auto"><table class="perm" id="permT"></table></div>
       <button class="btn" type="button" id="p-done">حفظ وفتح الخريطة</button>
     </div>
   </div>
@@ -671,6 +762,16 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
       <h3>تقييم المنقّبين والمتدربين <small>يكتبه المشرف، ولا يراه العضو</small></h3>
       <ul class="suplist" id="supList"></ul>
     </div>
+    <div class="sec">
+      <h3>سجلات تنتظر الاعتماد <small id="apCount"></small></h3>
+      <ul class="apl" id="apprList"></ul>
+      <button class="btn" type="button" id="apAll" hidden style="align-self:flex-start">اعتماد كل المنتظر</button>
+    </div>
+    <div class="sec">
+      <h3>سجل النشاط <small>من دخل، ومتى، وماذا أضاف أو غيّر</small></h3>
+      <div class="fld" style="max-width:280px"><label for="logWho">العضو</label><select id="logWho"></select></div>
+      <ul class="logl" id="logList"></ul>
+    </div>
   </div>
 </section>
 
@@ -679,6 +780,12 @@ details.adj summary{padding:12px 14px;cursor:pointer;font-weight:500;min-height:
   <div class="label" id="lbl"><div class="qr" id="lblQr"></div><div id="lblTxt"></div></div>
   <h3 id="custH" style="font-size:16px;margin:0">مسار القطعة <small style="font-family:var(--font-body);font-weight:400;color:var(--ink-2);font-size:13px">من بطاقة المعثورات: كل واحد يؤشر عند الاستلام</small></h3>
   <ul class="cust" id="cust"></ul>
+  <div id="locBox" hidden style="display:flex;flex-direction:column;gap:8px">
+    <h3 style="font-size:16px;margin:0">موضع القطعة <small style="font-family:var(--font-body);font-weight:400;color:var(--ink-2);font-size:13px">إحداثيات التوتال ستيشن أدق، وموقع الجوال احتياط</small></h3>
+    <div class="pair" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><div class="fld"><label for="lc-n">شمال N</label><input type="text" inputmode="decimal" class="ltr" id="lc-n" data-lc="N"></div><div class="fld"><label for="lc-e">شرق E</label><input type="text" inputmode="decimal" class="ltr" id="lc-e" data-lc="E"></div><div class="fld"><label for="lc-z">المستوى (م)</label><input type="text" inputmode="decimal" class="ltr" id="lc-z" data-lc="Z"></div></div>
+    <p id="lcGps" class="drnote"></p>
+    <button type="button" class="btn ghost" id="lcGrab" style="min-height:42px;align-self:flex-start">خذ موقع الجوال الآن</button>
+  </div>
   <p id="lblMsg" role="status" style="margin:0;font-size:13.5px;color:var(--ink-2)"></p>
   <div class="mrow"><button class="btn" type="button" id="lblPrint" data-ic="print" style="background:var(--survey);border-color:var(--survey)">طباعة</button><button class="btn ghost" type="button" id="lblShare" data-ic="share">إرسال لتطبيق الطابعة</button><button class="btn ghost" type="button" id="mlClose">إغلاق</button></div>
 </div></div>
@@ -747,6 +854,7 @@ let S;
 const todayL=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DICT={"تنقيب": "Tanqib", "سجل دخولك لتفتح حفريتك. التطبيق يعرف عملك من قائمة أعضاء البعثة ويفتح شاشتك. هذا نموذج للتجربة، ولا تُحفظ كلمة المرور.": "Sign in to open your excavation. The app finds your job in the mission roster and opens your screen. This is a prototype; the password is not saved.", "الاسم أو رقم الجوال أو البريد": "Name, mobile number or email", "إذا لم يكن الاسم في قائمة الأعضاء، ادخل بصفة": "If the name is not in the roster, sign in as", "هذا العضو مسجل في البعثة بدون صلاحية دخول.": "This member is on the roster without sign-in access.", "اسم المستخدم": "Username", "كلمة المرور": "Password", "دخول": "Sign in", "اكتب اسم المستخدم.": "Enter a username.", "اختر نوع العمل": "Choose the type of work", "مسح": "Survey", "يضاف لاحقاً": "Coming later", "ترميم": "Conservation", "خريطة الموقع": "Site map", "التقرير اليومي": "Daily report", "بيانات المشروع": "Project data", "نوع العمل": "Type of work", "الموقع": "Site", "الموسم": "Season", "المربع": "Square", "الأحياز": "Spaces", "غير متصل": "Offline", "متصل": "Online", "نموذج أولي للتجربة. البيانات أمثلة مقروءة من استماراتكم الورقية للمربع": "Prototype for testing. The data are examples read from your paper forms for square", "، وقد يكون في قراءة خط اليد أخطاء. ما تكتبه يُحفظ في هذا المتصفح فقط.": ", and the handwriting may have been misread. What you type is saved in this browser only.", "ظواهر المربع": "Features in the square", "راجع المستوى": "Check level", "رديم": "Rubble", "ظاهرة جديدة": "New feature", "ظاهرة بلا وصف": "Feature without description", "بلا مستوى": "No level", "الموقع والموسم والمربع والتاريخ الهجري تُكتب تلقائياً.": "Site, season, square and Hijri date are filled in automatically.", "التاريخ الميلادي": "Gregorian date", "التاريخ الهجري": "Hijri date", "يظهر بعد اختيار التاريخ": "Appears once a date is chosen", "الحيز": "Space", "حيز 1، المربع كامل": "Space 1, whole square", "حيز 2، الجزء الغربي": "Space 2, western part", "حيز 3، الجزء الشرقي": "Space 3, eastern part", "نوع الظاهرة": "Type of feature", "طبيعة الظاهرة": "Nature of the locus", "جدار": "Wall", "أرضية": "Floor", "طبقة": "Layer", "حوض": "Tank / basin", "أخرى": "Other", "منهجية التنقيب": "Exploration methodology", "يمكن اختيار أكثر من واحدة": "More than one can be selected", "مفصلة": "Detailed", "سريعة": "Fast", "تنظيف": "Cleaning", "مقطع": "In section", "نخل جزئي": "Partial sieving", "نخل كلي": "Full sieving", "حفرية جزئية": "Partial excavation", "حفرية كاملة": "Full excavation", "الإحداثيات والمستوى": "Coordinates and level", "شمال N": "North N", "شرق E": "East E", "المستوى (م)": "Level (m)", "سير العمل": "Workflow", "وصف الظاهرة": "Description of the feature", "يُكتب هنا مرة واحدة ويظهر في سجل الظواهر تلقائياً.": "Written once here; it appears in the features log automatically.", "مكان الظاهرة": "Location of the feature", "الظواهر المتاخمة": "Connected features", "تسلسل الطبقات": "Stratigraphic sequence", "المس رقم الظاهرة، والمخطط يُرسم من نفسه": "Tap a feature number and the matrix draws itself", "الظاهرة العليا، فوق هذه الظاهرة": "Above locus, over this feature", "الظاهرة السفلى، تحت هذه الظاهرة": "Under locus, below this feature", "الأبعاد": "Dimensions", "أدنى وأقصى، بالمتر": "Min and max, in metres", "الطول": "Length", "إلى": "to", "العرض أو القطر": "Width or diameter", "الارتفاع": "Height", "العمق أو السمك": "Depth or thickness", "التفسير": "Interpretation", "يبقى الأولي محفوظاً حتى لو تغيّر الرأي": "The initial one is kept even if the view changes", "التفسير الأولي": "Initial interpretation", "لم يُحدد بعد": "Not set yet", "عنصر معماري": "Architectural element", "التفسير النهائي": "Final interpretation", "سبب تغيير التفسير": "Reason for the change", "ما خرج من الظاهرة": "Finds from the feature", "الرقم يُعطى تلقائياً ويرتبط بالظاهرة": "Numbers are assigned automatically and linked to the feature", "المعثورات الفردية": "Individual objects", "لا معثورات فردية من هذه الظاهرة بعد.": "No individual objects from this feature yet.", "إضافة": "Add", "المجموعات": "Bags of material", "لا مجموعات من هذه الظاهرة بعد.": "No bags from this feature yet.", "العينات": "Samples", "لا عينات من هذه الظاهرة بعد.": "No samples from this feature yet.", "الصور": "Photos", "في هذا النموذج لا تُحفظ بعد إغلاق الصفحة": "Not kept after the page closes in this prototype", "إضافة صور": "Add photos", "المخطط الطبقي للمربع": "Stratigraphic matrix", "فوق وتحت": "Above and below", "مستوى يحتاج مراجعة": "Level needs checking", "تغيّر تفسيرها": "Reinterpreted", "تغيّر التفسير": "Reinterpreted", "العلاقات المعروضة تجريبية، عدّلها من خانة تسلسل الطبقات.": "The relations shown are examples. Edit them under Stratigraphic sequence.", "تنبيهات المربع": "Square alerts", "مقاس المربع": "Square size", "لم يُحدد": "Not set", "بلا اسم": "Unnamed", "المربعات المفتوحة": "Open squares", "الظواهر المسجلة": "Recorded features",  "معثورات ومجموعات وعينات": "Objects, bags and samples", "تقارير تنتظر الرفع": "Reports waiting to upload", "بطاقة مجموعة واحدة، معدن": "One group card, metal", "ضبط الشبكة على الصورة": "Fit the grid to the image", "رفع صورة الموقع": "Upload site image", "حجم الشبكة": "Grid size", "دوران الشبكة": "Grid rotation", "وضوح الشبكة": "Grid opacity", "اسحب الشبكة بإصبعك لتحريكها فوق الصورة.": "Drag the grid with your finger to move it over the image.", "هنا تظهر الصورة الفضائية في التطبيق. للتجربة، ارفع صورة للموقع من ضبط الشبكة.": "The satellite image appears here in the app. To try it, upload a site image under Fit the grid.", "تُدخل مرة واحدة في بداية كل مشروع، وكل الشاشات تأخذ منها.": "Entered once at the start of each project. Every screen reads from it.", "الحفرية": "Excavation", "اسم الموقع": "Site name", "تاريخ بداية الموسم": "Season start date", "الجهة المنفذة للتنقيب": "Excavating body", "الجهة المشرفة": "Supervising body", "مدير الحفرية": "Excavation director", "الشبكة": "Grid", "تُرسم على الخريطة من هذه القيم": "Drawn on the map from these values", "مقاس المربع (م)": "Square size (m)", "عدد الأعمدة، حروف": "Number of columns (letters)", "رقم أول صف": "First row number", "عدد الصفوف": "Number of rows", "نقطة أصل الشبكة، شمال N": "Grid origin, North N", "نقطة أصل الشبكة، شرق E": "Grid origin, East E", "منسوب النقطة المرجعية (م)": "Benchmark level (m)", "البعثة الأثرية": "Archaeological mission", "نوع الموقع": "Site type", "لوحة المشرف": "Supervisor board", "مسح بطاقة": "Scan label", "صيغة الترقيم": "Numbering format", "كيف تُكتب أرقام المعثورات والمجموعات والعينات والظواهر": "How object, bag, sample and feature numbers are written", "الصيغة": "Format", "اكتب ما تريد واستخدم: {رمز الموقع} {الموسم} {المربع} {النوع} {الرقم}": "Write what you want using: {رمز الموقع} site code, {الموسم} season, {المربع} square, {النوع} kind, {الرقم} number", "عدد خانات الرقم": "Number digits", "رمز الموقع": "Site code", "رقم الموسم": "Season number", "مثال": "Example", "تصدير Word": "Export Word", "تصدير Excel": "Export Excel", "حفرة": "Pit", "موقد": "Hearth", "دفن": "Burial", "خرزة": "Bead", "عملة": "Coin", "أداة حجرية": "Stone tool", "قطعة معدنية": "Metal piece", "نصل": "Blade", "ختم": "Seal", "حلي": "Jewellery", "زجاج": "Glass", "فخار": "Pottery", "عظام": "Bones", "معدن": "Metal", "حجر": "Stone", "أصداف": "Shells", "خشب": "Wood", "جص": "Plaster", "فحم": "Charcoal", "تربة": "Soil", "ملاط": "Mortar", "رماد": "Ash", "بذور": "Seeds", "حبوب لقاح": "Pollen", "لوحة التصوير": "Photo board", "اختر ما يظهر في اللوحة التي توضع بجانب الظاهرة عند التصوير.": "Choose what appears on the board placed beside the feature when photographing.", "الظاهرة": "Feature", "عرض بملء الشاشة": "Show full screen", "المس الشاشة للرجوع": "Tap the screen to go back", "بطاقة الظاهرة": "Feature label", "طباعة": "Print", "إرسال لتطبيق الطابعة": "Send to printer app", "تصوير": "Take photo", "من الاستوديو": "From gallery", "صوّر الظاهرة": "Photograph the feature", "التقط": "Capture", "تم": "Done", "وجّه الكاميرا على رمز QR": "Point the camera at the QR code", "يقرأ الرمز تلقائياً بمجرد ظهوره.": "It reads the code as soon as it appears.", "صوّر بدل ذلك": "Take a photo instead", "جديد": "New", "نوع كل علاقة": "Type of each relation", "عبّئ الحيز والمنهجية من آخر ظاهرة": "Fill space and method from the last feature", "بطاقة القطعة": "Item label", "مسار القطعة": "Item custody", "من بطاقة المعثورات: كل واحد يؤشر عند الاستلام": "From the artifacts card: each person marks receipt", "إغلاق": "Close", "ارسم فوق الصورة": "Draw over the photo", "حدّد بإصبعك حدود الظاهرة أو الحجارة أو موضع القطعة.": "Trace the feature edges, stones or find spot with your finger.", "حفظ الرسم": "Save drawing", "تراجع": "Undo", "مسح الرسم": "Clear drawing", "إلغاء": "Cancel", "التقارير": "Reports", "يوم التقرير": "Report day", "تقرير المنقّب اليومي": "Excavator daily report", "تقرير المشرف اليومي": "Supervisor daily report", "تقرير نهاية الموسم": "End-of-season report", "تقرير الظواهر": "Features report", "تقرير الصور": "Photos report", "تقرير المجموعات": "Bags report", "تقرير المعثورات": "Objects report", "تقرير العينات": "Samples report", "تقرير الحضور": "Attendance report", "تقرير البعثة": "Mission report", "نوع التقرير": "Report type", "استيراد وتصدير الشبكة": "Import and export the grid", "استيراد ملف الشبكة": "Import grid file", "العودة لشبكة بيانات المشروع": "Back to the Project data grid", "تصدير KML لجوجل إيرث": "Export KML for Google Earth", "نسخ النص": "Copy text", "نص ملف KML": "KML file text", "التحضير اليومي": "Daily attendance", "كل يوم له قائمته. اختر اليوم من التقويم ثم علّم على كل عضو.": "Each day has its own list. Pick the day on the calendar, then mark each member.", "تقييم المنقّبين والمتدربين": "Assessment of excavators and trainees", "يكتبه المشرف، ولا يراه العضو": "Written by the supervisor; members do not see it", "لا منقّبين ولا متدربين بعد. أضفهم من بيانات المشروع.": "No excavators or trainees yet. Add them in Project data.", "لا أعضاء بعد. أضف أعضاء البعثة من بيانات المشروع أولاً.": "No members yet. Add the mission members in Project data first.", "تعديل": "Edit", "حفظ التعديل": "Save changes", "خروج": "Sign out", "مربعي": "My square", "أعمل الآن على": "Working on now", "صورة": "Photo", "معثورة": "Object", "مجموعة": "Bag", "عينة": "Sample", "ظواهر مربعي": "Features in my square", "المس الظاهرة لتفتح تقريرها اليومي": "Tap a feature to open its daily report", "تذكير بما ينقص": "Reminder of what is missing", "ناقص": "Incomplete", "مكتمل": "Complete", "الوصف": "Description", "توزيع الأعضاء على المربعات": "Assign members to squares", "المس مربعاً في الشبكة ثم اختر أعضاءه": "Tap a square in the grid, then pick its members", "التحضير والتقييم": "Attendance and assessment", "بلا مربع": "No square", "توزيع أعضاء البعثة على المربعات، وتقييمهم. لا يراها إلا المشرف ونائبه.": "Assign mission members to squares and assess them. Only the supervisor and deputy see it.", "يوم التحضير": "Attendance day", "ملخص اليوم": "Day summary", "التحضير": "Attendance", "حاضر": "Present", "غائب": "Absent", "بعذر": "Excused", "التقييم": "Assessment", "لم يُقيّم": "Not assessed", "كفء": "Capable", "متوسط": "Average", "بطيء": "Slow", "غير مهتم": "Not engaged", "ملاحظة المشرف": "Supervisor note", "لا أعضاء بعد. أضف أعضاء البعثة من بيانات المشروع أولاً.": "No members yet. Add the mission members in Project data first.", "حالة المشروع": "Project status", "أرقام الموسم السابق": "Previous season numbers", "الترقيم في هذا الموسم يكمل بعدها": "This season continues after them", "آخر رقم ظاهرة": "Last feature no.", "آخر رقم مجموعة": "Last bag no.", "آخر رقم معثورة": "Last object no.", "آخر رقم عينة": "Last sample no.", "استكمال لمشروع سابق": "Continuation of a previous project", "موقع جديد": "New site", "غير محدد": "Not set", "مستوطنة": "Settlement", "مقبرة": "Cemetery", "دائرة حجرية": "Stone circle", "مذيل": "Tailed structure", "مستطيل": "Mustatil", "اسم العضو، ومقابله عمله ورقم جواله أو بريده": "Member name, with their job and mobile number or email", "العمل": "Job", "رقم الجوال": "Mobile number", "البريد الإلكتروني": "Email", "اسم العضو": "Member name", "الدور": "Role", "مشرف البعثة": "Mission supervisor", "نائب المشرف": "Deputy supervisor", "باحث منقّب": "Excavator", "مسجل": "Registrar", "مصور": "Photographer", "رسام": "Draughtsperson", "مرمم": "Conservator", "طالب متدرب": "Trainee student", "سائق": "Driver", "دعم لوجستي": "Logistics support", "إضافة عضو": "Add member", "لم يُضف أحد بعد. ابدأ بمشرف البعثة.": "No one added yet. Start with the mission supervisor.", "اسم في كل سطر، ثم الدور والمربع": "One name per line, then role and square", "أعضاء البعثة": "Mission members", "حفظ وفتح الخريطة": "Save and open the map", "حفظ التقرير": "Save report", "شاشات التطبيق": "App screens", "اللغة": "Language", "أدنى": "min", "أقصى": "max", "مثال: لا مداميك منتظمة، والحجارة بلا ملاط": "e.g. no regular courses, stones without mortar", "النوع والمادة": "Type and material", "نوع المعثورة ومادتها": "Object type and material", "المادة، مثل فخار": "Material, e.g. pottery", "مادة المجموعة": "Bag material", "النوع، مثل فحم": "Type, e.g. charcoal", "نوع العينة": "Sample type", "المخطط الطبقي لظواهر المربع": "Stratigraphic matrix of the square", "الصورة الجوية للموقع": "Aerial image of the site", "شبكة مربعات الحفرية": "Excavation grid", "مثال: الاسم، باحث، E-10": "e.g. Name, researcher, E-10", "مثال: قسم الآثار في الجامعة": "e.g. the university's archaeology department", "مثال: الهيئة المانحة للترخيص": "e.g. the licensing authority", "الطول، الأدنى": "Length, min", "الطول، الأقصى": "Length, max", "العرض أو القطر، الأدنى": "Width or diameter, min", "العرض أو القطر، الأقصى": "Width or diameter, max", "الارتفاع، الأدنى": "Height, min", "الارتفاع، الأقصى": "Height, max", "العمق أو السمك، الأدنى": "Depth or thickness, min", "العمق أو السمك، الأقصى": "Depth or thickness, max"};
 const L=(ar,en)=>S&&S.lang==='en'?en:ar, fx=n=>L('ظ','F')+n, touched=new Set();
+Object.assign(DICT,{"طريقة الدخول": "Sign-in method", "حساب شخصي": "Personal account", "تابلت مشترك": "Shared tablet", "المس اسمك ثم اكتب رمزك المكون من 4 أرقام.": "Tap your name, then enter your 4-digit PIN.", "رجوع للأسماء": "Back to names", "امسح رقماً": "Delete a digit", "رمز التابلت": "Tablet PIN", "أربعة أرقام": "4 digits", "مراجع، اطلاع فقط": "Reviewer, view only", "الصلاحيات واعتماد السجلات": "Permissions and record approval", "من عمل العضو في البعثة": "Set by each member's job in the mission", "ما يحتاج اعتماد المشرف": "What needs the supervisor's approval", "سجلات المتدربين فقط": "Trainee records only", "كل سجلات المنقّبين والمتدربين": "All excavator and trainee records", "بلا اعتماد": "No approval", "سجلات تنتظر الاعتماد": "Records awaiting approval", "اعتماد كل المنتظر": "Approve all waiting", "سجل النشاط": "Activity log", "من دخل، ومتى، وماذا أضاف أو غيّر": "Who signed in, when, and what they added or changed", "العضو": "Member", "صورة الدرون": "Drone image", "ارفع الصورة الجوية للموقع، وطابق أربعة أركان من الشبكة، فيرسم التطبيق عليها المربعات والظواهر والمعثورات.": "Upload the aerial image of the site and match four grid corners. The app then draws the squares, features and objects on it.", "1. الصورة": "1. Image", "أفضلها صورة جوية مصححة من دمج صور الدرون": "Best is an orthophoto stitched from the drone photos", "اختر صورة الدرون": "Choose the drone image", "2. مطابقة الشبكة": "2. Match the grid", "اختر أربعة أركان تراها على الأرض، ثم المسها على الصورة": "Pick four corners you can see on the ground, then tap them on the image", "3. ما يُرسم على الصورة": "3. What is drawn on the image", "4. مواضع الظواهر والمعثورات": "4. Positions of features and objects", "ما له إحداثيات شمال وشرق يُرسم في مكانه وحده، إذا أُدخلت نقطة أصل الشبكة في بيانات المشروع، وهي الركن الشمالي الغربي لأول مربع. وما ليس له إحداثيات، المسه هنا ثم المس مكانه على الصورة.": "Anything with North and East coordinates is drawn in place by itself, once the grid origin is entered in Project data (the north-west corner of the first square). For anything without coordinates, tap it here, then tap its place on the image.", "حفظ الصورة أو إرسالها": "Save or send the image", "هنا تظهر صورة الدرون. اختر الصورة من الخطوة الأولى.": "The drone image appears here. Choose it in step 1.", "موضع القطعة": "Item position", "إحداثيات التوتال ستيشن أدق، وموقع الجوال احتياط": "Total station coordinates are precise; the phone location is a backup", "خذ موقع الجوال الآن": "Take the phone location now"});
 function trNode(n){const raw=n.nodeValue,k=raw.trim();if(!k||!(k in DICT))return;n.__ar=raw;touched.add(n);n.nodeValue=raw.replace(k,DICT[k])}
 function trAttrs(el){for(const a of ['placeholder','aria-label','alt']){const v=el.getAttribute&&el.getAttribute(a);if(v&&v in DICT){el.setAttribute('data-ar-'+a,v);el.setAttribute(a,DICT[v])}}}
 function trTree(root){if(S.lang!=='en')return;if(root.nodeType===3){trNode(root);return}if(root.nodeType!==1||root.closest('script,style'))return;
@@ -815,7 +923,7 @@ function renderRail(){
   const fl=new Set(flagged().flat());
   $('feats').innerHTML=S.features.map(f=>`<li><button type="button" class="feat" data-no="${f.no}" aria-current="${f.no===S.sel}">
     <span class="no">${f.no}</span><span class="nm">${esc(f.desc?f.desc.split(/[.،]/)[0]:'ظاهرة بلا وصف')}</span>
-    <span class="mt"><span class="ltr">${esc(f.level||'بلا مستوى')}</span>${chg(f)?'<span class="tag rub">تغيّر التفسير</span>':''}${fl.has(f.no)?'<span class="tag flag">راجع المستوى</span>':''}</span></button></li>`).join('');
+    <span class="mt"><span class="ltr">${esc(f.level||'بلا مستوى')}</span>${chg(f)?'<span class="tag rub">تغيّر التفسير</span>':''}${fl.has(f.no)?'<span class="tag flag">راجع المستوى</span>':''}${apTag(f)}</span></button></li>`).join('');
 }
 
 function renderForm(){
@@ -826,7 +934,7 @@ function renderForm(){
   document.querySelectorAll('#nature input').forEach(el=>el.checked=el.value===f.nature);
   document.querySelectorAll('#method input').forEach(el=>el.checked=f.method.includes(el.value));
   $('hijri').textContent=hijri(f.date)||'يظهر بعد اختيار التاريخ';
-  renderRel();renderBins();renderPhotos();renderDerived();
+  renderRel();renderBins();renderPhotos();renderDerived();applyRO();
 }
 
 function renderRel(){
@@ -843,7 +951,7 @@ const rtName=t=>{const r=RT.find(x=>x[0]===(t||'cov'));return L(r[1][0],r[1][1])
 function renderBins(){
   const f=cur(),pre=L({a:'م',g:'ج',s:'ع'},{a:'A',g:'G',s:'S'}),empty={a:'لا معثورات فردية من هذه الظاهرة بعد.',g:'لا مجموعات من هذه الظاهرة بعد.',s:'لا عينات من هذه الظاهرة بعد.'};
   for(const k of ['a','g','s'])
-    $('list-'+k).innerHTML=f[k].length?f[k].map((it,i)=>`<li><span><b class="ltr">${dispCode(k,it.n)}</b> ${esc(it.t)}</span><span><button type="button" class="qrb" data-lbl="${k}:${it.n}">${L('بطاقة QR','QR label')}</button><button type="button" data-del="${k}:${i}" aria-label="حذف ${esc(it.t)}">×</button></span></li>`).join(''):`<li class="empty">${empty[k]}</li>`;
+    $('list-'+k).innerHTML=f[k].length?f[k].map((it,i)=>`<li><span><b class="ltr">${dispCode(k,it.n)}</b> ${esc(it.t)} ${apTag(it)}</span><span><button type="button" class="qrb" data-lbl="${k}:${it.n}">${L('بطاقة QR','QR label')}</button><button type="button" data-del="${k}:${i}" aria-label="حذف ${esc(it.t)}">×</button></span></li>`).join(''):`<li class="empty">${empty[k]}</li>`;
 }
 
 function renderPhotos(){
@@ -913,8 +1021,8 @@ function projText(){const P=S.project;if($('numPrev'))$('numPrev').textContent=[
 let editId=null;
 function renderMembers(){const M=S.project.members,ord=['مشرف البعثة','نائب المشرف'];
   const sorted=M.map((m,i)=>({...m,i})).sort((a,b)=>(ord.indexOf(a.role)+1||9)-(ord.indexOf(b.role)+1||9));
-  $('members').innerHTML=sorted.length?sorted.map(m=>`<li class="${m.id===editId?'editing':''}"><b>${esc(m.name)}</b><span class="role">${esc(m.role)}</span><span class="ltr">${esc(m.tel||'')}</span><span class="ltr">${esc(m.mail||'')}</span><button type="button" class="ed" data-medit="${m.i}">تعديل</button><button type="button" data-mdel="${m.i}" aria-label="حذف ${esc(m.name)}">×</button></li>`).join(''):'<li class="empty">لم يُضف أحد بعد. ابدأ بمشرف البعثة.</li>';
-  $('si-mem').textContent=M.length;if(document.body.dataset.view==='sup')renderSup()}
+  $('members').innerHTML=sorted.length?sorted.map(m=>`<li class="${m.id===editId?'editing':''}"><b>${esc(m.name)}</b><span class="role">${esc(m.role)}</span><span class="ltr">${esc(m.tel||'')}</span><span class="ltr">${esc(m.mail||'')}</span>${roleOf(m.role)==='none'?'':`<span class="role" style="background:${m.pin?'#DDEFE2':'var(--warn-soft)'};color:${m.pin?'var(--ok)':'var(--warn)'}">${m.pin?L('رمز التابلت ✓','Tablet PIN ✓'):L('بلا رمز','No PIN')}</span>`}<button type="button" class="ed" data-medit="${m.i}">تعديل</button><button type="button" data-mdel="${m.i}" aria-label="حذف ${esc(m.name)}">×</button></li>`).join(''):'<li class="empty">لم يُضف أحد بعد. ابدأ بمشرف البعثة.</li>';
+  $('si-mem').textContent=M.length;renderPerm();if(document.body.dataset.view==='sup')renderSup()}
 const FIELD=['باحث منقّب','طالب متدرب'],EVAL=['لم يُقيّم','كفء','متوسط','بطيء','غير مهتم'],ATT=[['p','حاضر'],['a','غائب'],['e','بعذر']];
 const sqCell=m=>`<div class="fld"><span class="lb">المربع</span><div class="sqshow ltr">${m.sq?esc(m.sq):'<span style="font-weight:400;color:var(--ink-2)">بلا مربع</span>'}</div></div>`;
 const whoCell=m=>`<div class="who2"><b>${esc(m.name)}</b><span>${esc(m.role)}</span></div>`;
@@ -922,7 +1030,7 @@ function renderSup(){const F=S.project.members.filter(m=>FIELD.includes(m.role))
   $('supList').innerHTML=F.length?F.map(m=>`<li>${whoCell(m)}${sqCell(m)}
     <div class="fld"><label for="ev-${m.id}">التقييم</label><select id="ev-${m.id}" data-m="${m.id}" data-f="ev">${EVAL.map(v=>`<option ${m.ev===v?'selected':''}>${v}</option>`).join('')}</select></div>
     <div class="fld"><label for="nt-${m.id}">ملاحظة المشرف</label><input type="text" id="nt-${m.id}" data-m="${m.id}" data-f="nt" value="${esc(m.nt||'')}"></div></li>`).join(''):'<li class="empty">لا منقّبين ولا متدربين بعد. أضفهم من بيانات المشروع.</li>';
-  supGrid()}
+  supGrid();renderAppr();renderLog()}
 const iso=(y,m,d)=>y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 function renderCal(){const loc=L('ar-SA','en'),[y,m]=(S.calMonth||S.attDate.slice(0,7)).split('-').map(Number),first=new Date(Date.UTC(y,m-1,1)),nd=new Date(Date.UTC(y,m,0)).getUTCDate(),off=first.getUTCDay(),today=todayL();
   const wd=Array.from({length:7},(_,i)=>new Intl.DateTimeFormat(loc,{weekday:'short',timeZone:'UTC'}).format(new Date(Date.UTC(2023,0,1+i))));
@@ -971,7 +1079,7 @@ function wireMine(){
     const q=$('quick');q.hidden=false;q.dataset.kind=k;$('qPick').hidden=false;$('qPick').innerHTML=QPICK[k].map(t=>`<button type="button" class="chip" data-qp="${t}" style="border:0;background:none;padding:0;cursor:pointer"><span>${L(t,DICT[t]||t)}</span></button>`).join('');$('q-text').placeholder=L(...QPH[k]);$('q-text').focus()});
   $('qPick').addEventListener('click',e=>{const b=e.target.closest('[data-qp]');if(!b)return;const v=$('q-text').value.trim(),t=L(b.dataset.qp,DICT[b.dataset.qp]||b.dataset.qp);$('q-text').value=v?v+L('، ',', ')+t:t;$('q-text').focus()});
   $('quick').addEventListener('submit',e=>{e.preventDefault();const k=e.currentTarget.dataset.kind,v=$('q-text').value.trim();if(!v){$('q-text').focus();return}
-    const f=cur(),pre=L({a:'م',g:'ج',s:'ع'},{a:'A',g:'G',s:'S'});S.seq[k]=Math.max(S.seq[k],cont()?+S.project['p'+k]||0:0)+1;f[k].push({n:S.seq[k],t:v});$('q-text').value='';
+    const f=cur(),pre=L({a:'م',g:'ج',s:'ع'},{a:'A',g:'G',s:'S'});S.seq[k]=Math.max(S.seq[k],cont()?+S.project['p'+k]||0:0)+1;f[k].push(newIt(k,S.seq[k],v,f));$('q-text').value='';
     const code=dispCode(k,S.seq[k]);qMsg(`أُضيفت ${code} إلى ظاهرة ${f.no}.`,`Added ${code} to feature ${f.no}.`);$('q-msg').insertAdjacentHTML('beforeend',` <button type="button" class="qrb" data-lbl="${k}:${S.seq[k]}">${L('اعرض بطاقة QR','Show QR label')}</button>`);renderBins();renderMine();persist()});
   $('q-photo').addEventListener('change',e=>{const n=e.target.files.length;if(!n)return;const added=addPhotos(e.target.files);e.target.value='';
     qMsg(`حُفظت باسم ${added.join('، ')}.`,`Saved as ${added.join(', ')}.`);renderPhotos();renderMine()});
@@ -1085,7 +1193,7 @@ function renderReg(kind){const P=S.project,F=S.features.slice().sort((a,b)=>a.no
     empty=L('لا تحضير مسجل بعد. حضّر الأعضاء من شاشة التحضير وسيظهر هنا.','No attendance recorded yet. Mark members on the attendance screen and it appears here.');note=L('ح حاضر، غ غائب، ع بعذر. الخانة الفارغة يوم لم يُحضَّر فيه العضو.','P present, A absent, E excused. An empty cell is a day the member was not marked.')}
   else if(kind==='rm'){const M=P.members,ord=['مشرف البعثة','نائب المشرف'],Ms=M.slice().sort((a,b)=>(ord.indexOf(a.role)+1||9)-(ord.indexOf(b.role)+1||9));
     title=L('تقرير البعثة الأثرية','Mission report');head=th([L('الاسم','Name'),L('العمل','Job'),L('المربع','Square'),L('صلاحية الدخول','Sign-in access')]);
-    rows=Ms.map(m=>`<tr><td>${esc(m.name)}</td><td>${tr(m.role)}</td><td class="ltr">${m.sq?esc(m.sq):''}</td><td>${['سائق','دعم لوجستي'].includes(m.role)?L('بلا دخول','No sign-in'):ord.includes(m.role)?L('كل الشاشات','All screens'):L('مربعه فقط','Own square only')}</td></tr>`);
+    rows=Ms.map(m=>`<tr><td>${esc(m.name)}</td><td>${tr(m.role)}</td><td class="ltr">${m.sq?esc(m.sq):''}</td><td>${accessL(m.role)}</td></tr>`);
     empty=L('لا أعضاء بعد. أضفهم من بيانات المشروع.','No members yet. Add them in Project data.');note=L('أرقام الجوال والبريد لا تدخل التقرير.','Mobile numbers and emails are not included in the report.')}
   else{const k=kind==='rg'?'g':kind==='rs'?'s':'a';title=k==='g'?L('تقرير المجموعات','Bags report'):k==='s'?L('تقرير العينات','Samples report'):L('تقرير المعثورات','Objects report');
     head=th(k==='s'?[L('رقم العينة','Sample no.'),L('نوع العينة','Sample type'),L('المربع','Square'),L('الظاهرة','Feature'),L('التاريخ','Date'),L('الغرض','Purpose'),L('المختبر','Laboratory')]:k==='g'?[L('رقم المجموعة','Group no.'),L('المادة والتعليق','Material and comment'),L('المربع','Square'),L('الظاهرة','Feature'),L('التاريخ','Date')]:[L('رقم المعثورة','Object no.'),L('الوصف ومادة الصنع','Description and material'),L('المربع','Square'),L('الظاهرة','Feature'),L('التاريخ','Date'),L('المسجل','Registrar'),L('المصور','Photographer'),L('الرسام','Draughtsperson'),L('المرمم','Conservator')]);
@@ -1176,8 +1284,10 @@ function applyMap(){const m=S.map,sv=$('gridSvg');if(!sv)return;
   sv.style.width=m.scale+'%';sv.style.opacity=m.op/100;
   sv.style.transform=`translate(calc(-50% + ${m.x}px),calc(-50% + ${m.y}px)) rotate(${m.rot}deg)`;
   $('m-scale').value=m.scale;$('m-rot').value=m.rot;$('m-op').value=m.op}
-function route(){const h=location.hash;let v=!S.user||h==='#login'||!h?'login':h==='#work'?'work':h==='#report'?'report':h==='#project-setup'?'setup':h==='#supervisor'?'sup':h==='#my-square'?'mine':h==='#attendance'?'att':h==='#square-report'?'rep':'map';
-  if(S.role==='exc'&&['map','sup','setup','att'].includes(v)){location.hash='#my-square';return}
+function route(){const h=location.hash;let v=!S.user||h==='#login'||!h?'login':h==='#work'?'work':h==='#report'?'report':h==='#project-setup'?'setup':h==='#supervisor'?'sup':h==='#my-square'?'mine':h==='#attendance'?'att':h==='#square-report'?'rep':h==='#drone'?'dr':'map';
+  if(S.role==='exc'&&['map','sup','setup','att','dr'].includes(v)){location.hash='#my-square';return}
+  if((S.role==='spec'||S.role==='read')&&['sup','setup','att','mine'].includes(v)){location.hash='#site-map';return}
+  if(v==='login')setLM(S.loginMode||'acc');if(v==='dr')renderDrone();applyRO();
   document.body.dataset.role=S.role||'sup';$('tab-mine').setAttribute('aria-current',v==='mine'?'page':'false');if(v==='mine')renderMine();
   document.body.dataset.view=v;scrollTo(0,0);
   $('tab-map').setAttribute('aria-current',v==='map'?'page':'false');$('tab-report').setAttribute('aria-current',v==='report'?'page':'false');$('tab-setup').setAttribute('aria-current',v==='setup'?'page':'false');$('tab-sup').setAttribute('aria-current',v==='sup'?'page':'false');if(v==='sup')renderSup();$('tab-att').setAttribute('aria-current',v==='att'?'page':'false');if(v==='att')renderAtt();$('tab-rep').setAttribute('aria-current',v==='rep'?'page':'false');if(v==='rep')renderReports();
@@ -1191,16 +1301,17 @@ function openSq(id){if(ACTN[nid(id)]==='report')location.hash='#report';
 function wireMap(){
   document.querySelector('.setup').addEventListener('input',e=>{const k=e.target.dataset.p;if(!k)return;S.project[k]=e.target.value;projText();renderGrid();persist()});
   $('memForm').addEventListener('submit',e=>{e.preventDefault();const n=$('mb-name').value.trim();if(!n){$('mb-name').focus();return}
-    const vals={name:n,role:$('mb-role').value,tel:$('mb-tel').value.trim(),mail:$('mb-mail').value.trim()},ex=S.project.members.find(m=>m.id===editId);
-    if(ex)Object.assign(ex,vals);else S.project.members.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...vals});editId=null;$('mb-submit').textContent='إضافة عضو';for(const i of ['mb-name','mb-tel','mb-mail'])$(i).value='';renderMembers();persist();$('mb-name').focus()});
+    const pin=$('mb-pin').value.trim();if(pin&&!/^\d{4}$/.test(pin)){$('mbErr').textContent=L('رمز التابلت 4 أرقام بالضبط، أو اتركه فارغاً.','The tablet PIN is exactly 4 digits, or leave it empty.');$('mb-pin').focus();return}$('mbErr').textContent='';
+    const vals={name:n,role:$('mb-role').value,tel:$('mb-tel').value.trim(),mail:$('mb-mail').value.trim(),pin},ex=S.project.members.find(m=>m.id===editId);
+    if(ex){Object.assign(ex,vals);logA(`عدّل بيانات العضو ${n}`,`Edited member ${n}`)}else{S.project.members.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),...vals});logA(`أضاف العضو ${n} (${vals.role})`,`Added member ${n} (${DICT[vals.role]||vals.role})`)}editId=null;$('mb-submit').textContent='إضافة عضو';for(const i of ['mb-name','mb-tel','mb-mail','mb-pin'])$(i).value='';renderMembers();persist();$('mb-name').focus()});
   $('members').addEventListener('click',e=>{const ed=e.target.closest('[data-medit]');
-    if(ed){const m=S.project.members[+ed.dataset.medit];editId=m.id;$('mb-name').value=m.name;$('mb-role').value=m.role;$('mb-tel').value=m.tel||'';$('mb-mail').value=m.mail||'';$('mb-submit').textContent='حفظ التعديل';renderMembers();$('mb-name').focus();return}
-    const b=e.target.closest('[data-mdel]');if(!b)return;editId=null;$('mb-submit').textContent='إضافة عضو';S.project.members.splice(+b.dataset.mdel,1);renderMembers();persist()});
+    if(ed){const m=S.project.members[+ed.dataset.medit];editId=m.id;$('mb-name').value=m.name;$('mb-role').value=m.role;$('mb-tel').value=m.tel||'';$('mb-mail').value=m.mail||'';$('mb-pin').value=m.pin||'';$('mb-submit').textContent='حفظ التعديل';renderMembers();$('mb-name').focus();return}
+    const b=e.target.closest('[data-mdel]');if(!b)return;editId=null;$('mb-submit').textContent='إضافة عضو';logA(`حذف العضو ${S.project.members[+b.dataset.mdel].name}`,`Removed member ${S.project.members[+b.dataset.mdel].name}`);S.project.members.splice(+b.dataset.mdel,1);renderMembers();persist()});
   $('supList').addEventListener('input',e=>{const t=e.target,m=S.project.members.find(x=>String(x.id)===t.dataset.m);if(!m)return;
     m[t.dataset.f]=t.value;persist()});
   $('attList').addEventListener('input',e=>{const t=e.target;if(!t.dataset.m)return;(S.att[S.attDate]=S.att[S.attDate]||{})[t.dataset.m]=t.value;supSum();renderCal();persist()});
   $('supGrid').addEventListener('click',e=>{const g=e.target.closest('[data-ssq]');if(g){S.supSq=g.dataset.ssq;supGrid();persist()}});
-  $('supAssign').addEventListener('change',e=>{const m=S.project.members.find(x=>String(x.id)===e.target.dataset.as);if(!m)return;m.sq=e.target.checked?S.supSq:'';renderSup();persist()});
+  $('supAssign').addEventListener('change',e=>{const m=S.project.members.find(x=>String(x.id)===e.target.dataset.as);if(!m)return;m.sq=e.target.checked?S.supSq:'';logA(e.target.checked?`وضع ${m.name} في المربع ${S.supSq}`:`أخرج ${m.name} من المربع ${S.supSq}`,e.target.checked?`Put ${m.name} in square ${S.supSq}`:`Took ${m.name} out of square ${S.supSq}`);renderSup();persist()});
   $('cal').addEventListener('click',e=>{const d=e.target.closest('[data-day]'),n=e.target.closest('[data-cal]');
     if(d){S.attDate=d.dataset.day;S.calMonth=S.attDate.slice(0,7);renderAtt();persist()}
     else if(n){let [y,m]=(S.calMonth||S.attDate.slice(0,7)).split('-').map(Number);m+=+n.dataset.cal;if(m<1){m=12;y--}if(m>12){m=1;y++}S.calMonth=iso(y,m,1).slice(0,7);renderCal()}});
@@ -1217,8 +1328,9 @@ function wireMap(){
   $('loginForm').addEventListener('submit',e=>{e.preventDefault();const n=$('u-name').value.trim();
     if(!n){$('loginErr').textContent='اكتب اسم المستخدم.';$('u-name').focus();return}
     const mem=S.project.members.find(m=>[m.name,m.tel,m.mail].some(x=>x&&x.trim().toLowerCase()===n.toLowerCase()));
-    if(mem&&['سائق','دعم لوجستي'].includes(mem.role)){$('loginErr').textContent='هذا العضو مسجل في البعثة بدون صلاحية دخول.';return}
-    S.user=mem?mem.name+L('، ',', ')+mem.role:n;S.role=mem?(['مشرف البعثة','نائب المشرف'].includes(mem.role)?'sup':'exc'):($('role-exc').checked?'exc':'sup');$('u-pass').value='';$('loginErr').textContent='';persist();location.hash='#work'});
+    if(mem&&roleOf(mem.role)==='none'){$('loginErr').textContent='هذا العضو مسجل في البعثة بدون صلاحية دخول.';return}
+    $('u-pass').value='';$('loginErr').textContent='';if(mem){signIn(mem,'acc');return}
+    S.uname=n;S.user=n;S.role=$('role-exc').checked?'exc':'sup';S.trainee=false;S.mid='';logA('دخل بحسابه','Signed in with an account');persist();location.hash='#work'});
   $('k-exc').addEventListener('click',()=>{location.hash=S.role==='exc'?'#my-square':'#site-map'});
   addEventListener('hashchange',route);
 }
@@ -1230,7 +1342,7 @@ let lblCur=null;
 function openLabel(k,n,msg){const r=findItem(k,n);if(!r)return;lblCur={k,n};const {f,it}=r,code='E10-'+LAT[k]+'-'+String(n).padStart(3,'0');
   $('lblQr').innerHTML='';if(window.QRCode){new QRCode($('lblQr'),{text:'TANQIB|'+code,width:264,height:264,correctLevel:QRCode.CorrectLevel.M})}else $('lblQr').textContent=L('مكتبة QR لم تُحمّل','QR library not loaded');
   $('lblTxt').innerHTML=`<div class="code ltr">${dispCode(k,n,false)}</div><dl><dt>${L('النوع','Kind')}</dt><dd>${L(...KN[k])}</dd><dt>${L('الوصف','Description')}</dt><dd>${esc(it.t)}</dd><dt>${L('الموقع','Site')}</dt><dd>${esc(S.project.site||'')}${S.project.season?L('، الموسم ',', season ')+esc(S.project.season):''}</dd><dt>${L('المربع','Square')}</dt><dd class="ltr">E-10</dd><dt>${L('الظاهرة','Feature')}</dt><dd>${f.no}</dd><dt>${L('التاريخ','Date')}</dt><dd>${fmtD(f.date)}</dd></dl>`;
-  $('mlT').textContent=k==='f'?L('بطاقة الظاهرة ','Feature label ')+n:L('بطاقة القطعة','Item label');renderCust();$('lblMsg').textContent=msg||(k==='f'?L('اطبعها وثبّتها على الظاهرة في الموقع. مسحها يفتح تقريرها اليومي.','Print it and fix it on the feature in the field. Scanning it opens its daily report.'):'')||L('اعرض البطاقة على الشاشة أو اطبعها وألصقها على الكيس. مسحها يفتح هذه الصفحة.','Show the label on screen or print it for the bag. Scanning it opens this page.');$('mLabel').hidden=false;$('mlClose').focus()}
+  $('mlT').textContent=k==='f'?L('بطاقة الظاهرة ','Feature label ')+n:L('بطاقة القطعة','Item label');renderCust();renderLoc();$('lblMsg').textContent=msg||(k==='f'?L('اطبعها وثبّتها على الظاهرة في الموقع. مسحها يفتح تقريرها اليومي.','Print it and fix it on the feature in the field. Scanning it opens its daily report.'):'')||L('اعرض البطاقة على الشاشة أو اطبعها وألصقها على الكيس. مسحها يفتح هذه الصفحة.','Show the label on screen or print it for the bag. Scanning it opens this page.');$('mLabel').hidden=false;$('mlClose').focus()}
 // label image: 50 x 30 mm at 300 dpi, black on white
 function labelPNG(){const r=findItem(lblCur.k,lblCur.n);if(!r)return null;const {f,it}=r,k=lblCur.k,code='E10-'+LAT[k]+'-'+String(lblCur.n).padStart(3,'0');
   const W=590,H=354,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);
@@ -1376,7 +1488,7 @@ function wire(){
     renderDerived();persist()});
   document.querySelectorAll('.bin form').forEach(fm=>fm.addEventListener('submit',e=>{e.preventDefault();
     const k=fm.dataset.bin,inp=$('in-'+k),v=inp.value.trim();if(!v){inp.focus();return}
-    S.seq[k]=Math.max(S.seq[k],cont()?+S.project['p'+k]||0:0)+1;cur()[k].push({n:S.seq[k],t:v});inp.value='';renderBins();persist()}));
+    S.seq[k]=Math.max(S.seq[k],cont()?+S.project['p'+k]||0:0)+1;cur()[k].push(newIt(k,S.seq[k],v,cur()));inp.value='';renderBins();persist()}));
   document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;
     const [k,i]=d.dataset.del.split(':');cur()[k].splice(+i,1);renderBins();persist()});
   $('photoIn').addEventListener('change',e=>{addPhotos(e.target.files);e.target.value='';renderPhotos()});
@@ -1384,6 +1496,196 @@ function wire(){
     f.saved=new Intl.DateTimeFormat(L('ar-SA-u-nu-latn','en-GB'),{hour:'2-digit',minute:'2-digit'}).format(new Date());
     if(!S.online)S.pending++;renderDerived();persist()});
   $('net').addEventListener('click',()=>{S.online=!S.online;if(S.online)S.pending=0;renderDerived();persist()});
+}
+
+// ===== roles, approval, shared-tablet PIN, activity log =====
+const ROLES={'مشرف البعثة':'sup','نائب المشرف':'sup','باحث منقّب':'exc','طالب متدرب':'trn','مسجل':'spec','مصور':'spec','رسام':'spec','مرمم':'spec','مراجع، اطلاع فقط':'read','سائق':'none','دعم لوجستي':'none'};
+const roleOf=r=>ROLES[r]||'exc';
+function accessL(r){const k=roleOf(r);return k==='none'?L('بلا دخول','No sign-in'):k==='sup'?L('كل الشاشات','All screens'):k==='spec'?L('الخريطة والتقارير ومسار القطع','Map, reports and item custody'):k==='read'?L('اطلاع فقط','View only'):L('مربعه فقط','Own square only')}
+function renderPerm(){const a=S.project.appr||'trn',Y=L('نعم','Yes'),N=L('لا','No');
+  document.querySelectorAll('[name="appr"]').forEach(r=>r.checked=r.value===a);
+  const R=[[['مشرف البعثة ونائبه','Supervisor and deputy'],['كل الشاشات وكل المربعات','All screens and squares'],['كل شيء، ويعتمد السجلات','Everything, and approves records'],N],
+   [['باحث منقّب','Excavator'],['مربعه والتقارير','Own square and reports'],['سجلات مربعه','Records in own square'],a==='all'?Y:N],
+   [['طالب متدرب','Trainee student'],['مربعه والتقارير','Own square and reports'],['سجلات مربعه','Records in own square'],a==='none'?N:Y],
+   [['المسجل والمصور والرسام والمرمم','Registrar, photographer, draughtsperson, conservator'],['الخريطة والتقارير ومسح البطاقات','Map, reports and label scanning'],['استلام القطع وموضعها','Item receipt and position'],N],
+   [['مراجع، اطلاع فقط','Reviewer, view only'],['الخريطة والتقارير','Map and reports'],['لا شيء','Nothing'],N],
+   [['السائق والدعم اللوجستي','Driver and logistics'],['لا يدخل التطبيق','No sign-in'],['لا شيء','Nothing'],N]];
+  $('permT').innerHTML=`<thead><tr><th>${L('العمل','Job')}</th><th>${L('يرى','Sees')}</th><th>${L('يضيف ويعدّل','Adds and edits')}</th><th>${L('يحتاج اعتماد','Needs approval')}</th></tr></thead><tbody>`+R.map(r=>`<tr><td><b>${L(...r[0])}</b></td><td>${L(...r[1])}</td><td>${L(...r[2])}</td><td>${r[3]}</td></tr>`).join('')+'</tbody>'}
+function needsAp(){const a=S.project.appr||'trn';return S.role==='exc'&&(a==='all'||(a==='trn'&&!!S.trainee))}
+function stamp(o){o.by=S.uname||'';if(needsAp())o.ap={st:'pend',at:new Date().toISOString()};return o}
+const apTag=o=>!o||!o.ap?'':o.ap.st==='pend'?`<span class="tag pend">${L('بانتظار الاعتماد','Awaiting approval')}</span>`:o.ap.st==='ret'?`<span class="tag ret">${L('أُرجع للتعديل','Returned for changes')}</span>`:`<span class="tag apok">${L('معتمد','Approved')}</span>`;
+const locked=f=>S.role!=='sup'&&!!(f&&f.ap&&f.ap.st==='ok');
+function applyRO(){const f=cur(),ro=S.role==='spec'||S.role==='read',lk=!ro&&locked(f);document.body.dataset.ro=ro?'1':'';document.body.dataset.lock=lk?'1':'';
+  document.querySelectorAll('main.grid section.panel input,main.grid section.panel select,main.grid section.panel textarea').forEach(el=>{el.disabled=ro||lk});
+  const n=$('roNote');if(!n)return;const ret=f&&f.ap&&f.ap.st==='ret';n.hidden=!(ro||lk||ret);
+  n.textContent=ro?L('صلاحيتك اطلاع على السجلات، لا تعديلها.','Your access lets you view records, not change them.'):lk?L('اعتمد المشرف هذه الظاهرة، فلا تُعدّل إلا بإذنه.','The supervisor approved this feature, so only they can change it.'):ret?L('أرجعها المشرف للتعديل','The supervisor returned it for changes')+(f.ap.note?L(': ',': ')+f.ap.note:'')+L('. عدّلها ثم احفظ التقرير لتعود إليه.','. Edit it, then save the report to send it back.'):''}
+function apItems(){const out=[];S.features.forEach(f=>{if(f.ap&&f.ap.st!=='ok')out.push({k:'f',f,o:f});['a','g','s'].forEach(k=>f[k].forEach(it=>{if(it.ap&&it.ap.st!=='ok')out.push({k,f,o:it})}))});return out}
+const apName=(k,n)=>k==='f'?[`ظاهرة ${n}`,`feature ${n}`]:[dispCode(k,n,false),dispCode(k,n,false)];
+function renderAppr(){if(!$('apprList'))return;const A=apItems();
+  $('apprList').innerHTML=A.length?A.map(({k,f,o})=>{const n=k==='f'?f.no:o.n,id=k+'-'+n,what=k==='f'?L('ظاهرة ','Feature ')+f.no+(f.desc?L('، ',', ')+esc(f.desc.split(/[.،]/)[0]):''):`<span class="ltr">${dispCode(k,o.n)}</span> ${esc(o.t)}${L('، من ظاهرة ',', from feature ')+f.no}`;
+    return `<li><div class="apw"><b>${what}</b><span>${esc(o.by||L('بلا اسم','unnamed'))}${o.ap.at?L('، ',', ')+fmtTime(o.ap.at):''} ${apTag(o)}</span>${o.ap.note?`<small>${L('ملاحظتك: ','Your note: ')+esc(o.ap.note)}</small>`:''}</div><div class="apb"><button type="button" class="btn" data-ap="${k}:${n}" data-v="ok">${L('اعتماد','Approve')}</button><input type="text" id="apn-${id}" placeholder="${L('ملاحظة للإرجاع','Note for return')}" aria-label="${L('ملاحظة للإرجاع','Note for return')}"><button type="button" class="btn ghost" data-ap="${k}:${n}" data-v="ret">${L('إرجاع','Return')}</button>${k==='f'?`<button type="button" class="qrb" data-apopen="${f.no}">${L('افتحها','Open it')}</button>`:''}</div></li>`}).join(''):`<li class="empty">${L('لا سجلات تنتظر الاعتماد.','No records awaiting approval.')}</li>`;
+  $('apAll').hidden=!A.some(x=>x.o.ap.st==='pend');$('apCount').textContent=A.length?L(`${A.length} سجلات`,`${A.length} records`):''}
+function logA(ar,en,who){S.log=S.log||[];S.log.unshift({t:Date.now(),w:who!==undefined?who:(S.uname||''),ar,en:en||ar});if(S.log.length>600)S.log.length=600}
+function renderLog(){if(!$('logList'))return;const Lg=S.log||[],who=[...new Set(Lg.map(x=>x.w).filter(Boolean))],sel=who.includes(S.logWho)?S.logWho:'';
+  $('logWho').innerHTML=`<option value="">${L('الكل','Everyone')}</option>`+who.map(w=>`<option ${w===sel?'selected':''}>${esc(w)}</option>`).join('');
+  const R=Lg.filter(x=>!sel||x.w===sel).slice(0,200);
+  $('logList').innerHTML=R.length?R.map(x=>`<li><time>${fmtTime(x.t)}</time><b>${esc(x.w||L('بلا اسم','unnamed'))}</b><span>${esc(L(x.ar,x.en))}</span></li>`).join(''):`<li class="empty">${L('لا نشاط مسجل بعد.','No activity recorded yet.')}</li>`}
+let pinWho=null,pinVal='',lastAct=Date.now();const pinBad={};
+function renderPin(){const M=S.project.members.filter(m=>roleOf(m.role)!=='none');
+  $('pinNames').innerHTML=M.length?M.map(m=>`<button type="button" class="tile" data-pin="${m.id}" ${m.pin?'':'disabled'}><b>${esc(m.name)}</b><span>${m.pin?esc(L(m.role,DICT[m.role]||m.role)):L('بلا رمز بعد','No PIN yet')}</span></button>`).join(''):`<p class="empty">${L('لا أعضاء بعد. يضيف المشرف الأعضاء ورموزهم من بيانات المشروع، ثم يدخلون من هنا.','No members yet. The supervisor adds members and their PINs in Project data, then they sign in here.')}</p>`;
+  $('pinNames').hidden=!!pinWho;$('pinBox').hidden=!pinWho;
+  if(pinWho){const m=S.project.members.find(x=>x.id===pinWho);$('pinWho').textContent=m?m.name:'';$('pinDots').innerHTML=[0,1,2,3].map(i=>`<i class="${i<pinVal.length?'on':''}"></i>`).join('')}}
+function setLM(m){S.loginMode=m;document.querySelectorAll('[data-lm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lm===m));$('lmAcc').hidden=m!=='acc';$('lmTab').hidden=m!=='tab';pinWho=null;pinVal='';$('pinErr').textContent='';renderPin()}
+function signIn(mem,how){const k=roleOf(mem.role);S.uname=mem.name;S.user=mem.name+L('، ',', ')+mem.role;S.role=k==='trn'?'exc':k;S.trainee=k==='trn';S.mid=mem.id;
+  logA(how==='tab'?'دخل من التابلت المشترك':'دخل بحسابه',how==='tab'?'Signed in on the shared tablet':'Signed in with an account');lastAct=Date.now();persist();location.hash='#work'}
+function signOut(why){if(S.user)logA(why==='idle'?'قُفل التابلت بعد 10 دقائق بلا استخدام':'خرج',why==='idle'?'Tablet locked after 10 idle minutes':'Signed out');S.user='';S.uname='';persist();location.hash='#login'}
+function pinKey(d){const m=S.project.members.find(x=>x.id===pinWho);if(!m)return;const bad=pinBad[m.id]||(pinBad[m.id]={n:0,until:0});
+  if(Date.now()<bad.until){$('pinErr').textContent=L('محاولات كثيرة. انتظر نصف دقيقة.','Too many tries. Wait half a minute.');return}
+  if(d==='del')pinVal=pinVal.slice(0,-1);else if(pinVal.length<4)pinVal+=d;$('pinErr').textContent='';renderPin();
+  if(pinVal.length<4)return;
+  if(pinVal===String(m.pin)){bad.n=0;pinWho=null;pinVal='';signIn(m,'tab');return}
+  pinVal='';bad.n++;if(bad.n>=5){bad.n=0;bad.until=Date.now()+30000;logA('خمس محاولات خاطئة لرمز التابلت','Five wrong tablet PIN tries',m.name);persist()}
+  $('pinErr').textContent=L('الرمز غير صحيح.','Wrong PIN.');setTimeout(renderPin,120)}
+function newIt(k,n,t,f){const it=stamp({n,t});logA(`أضاف ${dispCode(k,n,false)} (${t}) إلى ظاهرة ${f.no}`,`Added ${dispCode(k,n,false)} (${t}) to feature ${f.no}`);if(k==='a')grabGPS(it);return it}
+function grabGPS(o,cb){if(!navigator.geolocation){cb&&cb(L('الجهاز لا يعطي موقعه.','This device does not give its location.'));return}
+  navigator.geolocation.getCurrentPosition(p=>{o.gps={lat:+p.coords.latitude.toFixed(7),lon:+p.coords.longitude.toFixed(7),acc:Math.round(p.coords.accuracy),at:new Date().toISOString()};persist();cb&&cb()},
+    er=>{cb&&cb(er&&er.code===1?L('لم يُسمح للتطبيق بمعرفة الموقع. اسمح له من إعدادات الجوال.','The app is not allowed to use location. Allow it in the phone settings.'):L('تعذر أخذ موقع الجوال الآن.','Could not get the phone location now.'))},{enableHighAccuracy:true,timeout:15000,maximumAge:30000})}
+function renderLoc(){const box=$('locBox');if(!box||!lblCur)return;box.hidden=lblCur.k!=='a';if(box.hidden)return;const r=findItem(lblCur.k,lblCur.n);if(!r)return;const it=r.it,ro=S.role==='read'||(locked(it)&&S.role!=='sup');
+  box.querySelectorAll('[data-lc]').forEach(el=>{el.value=it[el.dataset.lc]||'';el.disabled=ro});$('lcGrab').hidden=ro;
+  const g=it.gps;$('lcGps').textContent=g?L(`موقع الجوال: ${g.lat}، ${g.lon}، بدقة تقارب ${g.acc} م، ${fmtTime(g.at)}.`,`Phone location: ${g.lat}, ${g.lon}, accurate to about ${g.acc} m, ${fmtTime(g.at)}.`):L('لم يُؤخذ موقع الجوال بعد.','No phone location yet.')}
+let editLog={no:0,t:0};
+function wireExtra(){
+  document.querySelectorAll('[data-lm]').forEach(b=>b.addEventListener('click',()=>{setLM(b.dataset.lm);persist()}));
+  $('pinNames').addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b||b.disabled)return;pinWho=b.dataset.pin;pinVal='';$('pinErr').textContent='';renderPin()});
+  $('pinPad').addEventListener('click',e=>{const b=e.target.closest('[data-pd]');if(b)pinKey(b.dataset.pd)});
+  $('pinBack').addEventListener('click',()=>{pinWho=null;pinVal='';$('pinErr').textContent='';renderPin()});
+  addEventListener('keydown',e=>{if(document.body.dataset.view!=='login'||!pinWho)return;if(/^\d$/.test(e.key))pinKey(e.key);else if(e.key==='Backspace')pinKey('del')});
+  ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,()=>{lastAct=Date.now()},true));
+  setInterval(()=>{if(S.loginMode==='tab'&&S.user&&document.body.dataset.view!=='login'&&Date.now()-lastAct>600000)signOut('idle')},30000);
+  $('tab-out').addEventListener('click',e=>{e.preventDefault();signOut()});
+  $('scanTop').addEventListener('click',()=>$('scanBtn').click());
+  document.addEventListener('change',e=>{const t=e.target;if(t.name!=='appr')return;S.project.appr=t.value;renderPerm();logA('غيّر إعداد اعتماد السجلات','Changed the record approval setting');persist()});
+  $('apprList').addEventListener('click',e=>{const o=e.target.closest('[data-apopen]');if(o){S.sel=+o.dataset.apopen;renderForm();persist();location.hash='#report';return}
+    const b=e.target.closest('[data-ap]');if(!b)return;const [k,ns]=b.dataset.ap.split(':'),n=+ns,obj=k==='f'?S.features.find(x=>x.no===n):(findItem(k,n)||{}).it;if(!obj||!obj.ap)return;const [na,ne]=apName(k,n),now=new Date().toISOString();
+    if(b.dataset.v==='ok'){obj.ap={st:'ok',by:S.uname,at:now};logA(`اعتمد ${na}`,`Approved ${ne}`)}
+    else{const note=(($('apn-'+k+'-'+n)||{}).value||'').trim();obj.ap={st:'ret',by:S.uname,at:now,note};logA(`أرجع ${na} للتعديل`+(note?`: ${note}`:''),`Returned ${ne} for changes`+(note?`: ${note}`:''))}
+    renderAppr();renderLog();persist()});
+  $('apAll').addEventListener('click',()=>{const P=apItems().filter(x=>x.o.ap.st==='pend'),now=new Date().toISOString();P.forEach(x=>{x.o.ap={st:'ok',by:S.uname,at:now}});logA(`اعتمد ${P.length} سجلات دفعة واحدة`,`Approved ${P.length} records at once`);renderAppr();renderLog();persist()});
+  $('logWho').addEventListener('input',e=>{S.logWho=e.target.value;renderLog();persist()});
+  $('addFeat').addEventListener('click',()=>{const f=cur();stamp(f);logA(`فتح ظاهرة ${f.no}`,`Opened feature ${f.no}`);renderRail();applyRO();persist()});
+  $('saveBtn').addEventListener('click',()=>{const f=cur();if(f.ap&&f.ap.st==='ret'){f.ap={st:'pend',at:new Date().toISOString()};logA(`أعاد ظاهرة ${f.no} للاعتماد بعد التعديل`,`Sent feature ${f.no} back for approval after changes`);renderRail();applyRO()}else logA(`حفظ تقرير ظاهرة ${f.no}`,`Saved the report of feature ${f.no}`);persist()});
+  document.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(!d)return;const [k,i]=d.dataset.del.split(':'),it=cur()[k][+i];if(!it)return;
+    if(locked(it)){e.stopImmediatePropagation();e.preventDefault();alertRO();return}
+    logA(`حذف ${dispCode(k,it.n,false)} (${it.t}) من ظاهرة ${cur().no}`,`Deleted ${dispCode(k,it.n,false)} (${it.t}) from feature ${cur().no}`)},true);
+  document.addEventListener('input',e=>{if(!e.target.closest('main.grid section.panel'))return;const f=cur(),now=Date.now();if(editLog.no!==f.no||now-editLog.t>180000){logA(`عدّل تقرير ظاهرة ${f.no}`,`Edited the report of feature ${f.no}`);persist()}editLog={no:f.no,t:now}});
+  $('cust').addEventListener('click',e=>{const b=e.target.closest('[data-cu]');if(!b||!lblCur)return;const c=CUST.find(x=>x[0]===b.dataset.cu),code=dispCode(lblCur.k,lblCur.n,false);
+    logA(b.dataset.undo?`ألغى استلام ${c[1][0]} للقطعة ${code}`:`أشّر استلام ${c[1][0]} للقطعة ${code}`,b.dataset.undo?`Undid ${c[1][1]} receipt of ${code}`:`Marked ${c[1][1]} receipt of ${code}`);persist()});
+  $('locBox').addEventListener('input',e=>{const t=e.target;if(!t.dataset.lc||!lblCur)return;const r=findItem(lblCur.k,lblCur.n);if(!r)return;r.it[t.dataset.lc]=t.value.trim();persist()});
+  $('locBox').addEventListener('change',e=>{if(e.target.dataset.lc&&lblCur){logA(`أدخل إحداثيات ${dispCode(lblCur.k,lblCur.n,false)}`,`Entered coordinates for ${dispCode(lblCur.k,lblCur.n,false)}`);persist()}});
+  $('lcGrab').addEventListener('click',()=>{const r=findItem(lblCur.k,lblCur.n);if(!r)return;$('lcGps').textContent=L('يأخذ موقع الجوال…','Getting the phone location…');grabGPS(r.it,err=>{if(err)$('lcGps').textContent=err;else{logA(`أخذ موقع الجوال للقطعة ${dispCode(lblCur.k,lblCur.n,false)}`,`Took the phone location for ${dispCode(lblCur.k,lblCur.n,false)}`);renderLoc()}})});
+  wireDrone();
+}
+function alertRO(){const n=$('roNote');if(n){n.hidden=false;n.textContent=L('هذا السجل معتمد من المشرف، فلا يُحذف إلا بإذنه.','This record is approved by the supervisor, so only they can delete it.')}}
+
+// ===== drone image: four-corner match, then draw the season's records on it =====
+const DRO=[['sq',['المربعات','Squares']],['team',['أسماء الفرق','Team names']],['feat',['الظواهر','Features']],['finds',['المعثورات','Objects']],['north',['سهم الشمال','North arrow']],['scale',['مقياس الرسم','Scale bar']],['legend',['مفتاح الألوان','Colour key']],['title',['اسم المشروع والتاريخ','Project name and date']]];
+const NCOL={wall:'#9C3D1C',floor:'#B9821F',layer:'#3F6E80',pit:'#6A3F7A',hearth:'#C8321E',basin:'#2B7A9B',burial:'#2E2E2E',other:'#6E6E6E'};
+const CORN=[['nw',['الركن الشمالي الغربي','north-west corner'],0,0],['ne',['الركن الشمالي الشرقي','north-east corner'],1,0],['se',['الركن الجنوبي الشرقي','south-east corner'],1,1],['sw',['الركن الجنوبي الغربي','south-west corner'],0,1]];
+const DRDEF=()=>({cp:[{sq:'E-10',c:'nw'},{sq:'H-10',c:'ne'},{sq:'H-10',c:'se'},{sq:'E-10',c:'sw'}],opt:{sq:1,team:1,feat:1,finds:1,north:1,scale:1,legend:1,title:1}});
+let drImg=null,drPick=null;
+function pgrid(){const P=S.project,nc=Math.min(26,Math.max(1,+P.cols||10)),nr=Math.min(40,Math.max(1,+P.rows||9)),r0=Math.max(1,+P.row0||1),a=[];for(let j=0;j<nr;j++)for(let i=0;i<nc;i++)a.push({id:String.fromCharCode(65+i)+'-'+(r0+j),u:i,v:j});return a}
+function sqUV(id){const m=/^([A-Za-z])\s*-?\s*(\d+)$/.exec(String(id||'').trim());if(!m)return null;return [m[1].toUpperCase().charCodeAt(0)-65,(+m[2])-Math.max(1,+S.project.row0||1)]}
+function cpUV(p){const b=sqUV(p.sq),c=CORN.find(x=>x[0]===p.c)||CORN[0];return b?[b[0]+c[2],b[1]+c[3]]:null}
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const [u,v]=src[i],[x,y]=dst[i];A.push([u,v,1,0,0,0,-u*x,-v*x]);b.push(x);A.push([0,0,0,u,v,1,-u*y,-v*y]);b.push(y)}
+  for(let c=0;c<8;c++){let p=c;for(let r=c+1;r<8;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-9)return null;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+    for(let r=0;r<8;r++){if(r===c)continue;const f=A[r][c]/A[c][c];if(!f)continue;for(let k=c;k<8;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+  return [...b.map((v,i)=>v/A[i][i]),1]}
+const hp=(H,u,v)=>{const w=H[6]*u+H[7]*v+H[8];return [(H[0]*u+H[1]*v+H[2])/w,(H[3]*u+H[4]*v+H[5])/w]};
+function hinv(H){const [a,b,c,d,e,f,g,h,i]=H,A=e*i-f*h,B=-(d*i-f*g),C=d*h-e*g,det=a*A+b*B+c*C;if(Math.abs(det)<1e-12)return null;return [A/det,-(b*i-c*h)/det,(b*f-c*e)/det,B/det,(a*i-c*g)/det,-(a*f-c*d)/det,C/det,-(a*h-b*g)/det,(a*e-b*d)/det]}
+function drH(){const D=S.drone;if(!drImg||D.cp.some(p=>!p.px))return null;const src=D.cp.map(cpUV);if(src.some(x=>!x))return null;
+  const key=src.map(String);if(new Set(key).size<4)return null;const H=homog(src,D.cp.map(p=>p.px));if(!H)return null;
+  // reject folded matches: the four points must keep their turning direction
+  const cr=(P,i)=>{const a=P[i],b=P[(i+1)%4],c=P[(i+2)%4];return Math.sign((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]))};
+  const s1=[0,1,2,3].map(i=>cr(src,i)),s2=[0,1,2,3].map(i=>cr(D.cp.map(p=>p.px),i));if(s1.some((s,i)=>s!==s2[i]))return null;return H}
+function geoUV(N,E){const P=S.project,sz=parseFloat(P.sq)||5,n0=parseFloat(P.n),e0=parseFloat(P.e);if([n0,e0,N,E].some(isNaN))return null;
+  const deg=Math.abs(n0)<=90&&Math.abs(e0)<=180;if(deg!==(Math.abs(N)<=90&&Math.abs(E)<=180))return null;
+  let dx,dy;if(deg){dx=(E-e0)*111320*Math.cos(n0*Math.PI/180);dy=(N-n0)*110574}else{dx=E-e0;dy=N-n0}return [dx/sz,-dy/sz]}
+function locOf(o,isIt){if(o.pos)return {uv:o.pos,how:'tap'};const g=geoUV(parseFloat(isIt?o.N:o.n),parseFloat(isIt?o.E:o.e));if(g)return {uv:g,how:'ts'};
+  if(o.gps){const P=S.project,n0=parseFloat(P.n);if(!isNaN(n0)&&Math.abs(n0)<=90){const g2=geoUV(o.gps.lat,o.gps.lon);if(g2)return {uv:g2,how:'gps'}}}return null}
+function setDrImg(data){const im=new Image();im.onload=()=>{drImg=im;if(document.body.dataset.view==='dr')renderDrone()};im.src=data}
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('tanqib',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbSet(k,v){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch(e){return false}}
+async function idbGet(k){try{const d=await idb();return await new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)})}catch(e){return null}}
+function drItems(){const out=[];S.features.forEach(f=>{out.push({k:'f',o:f,f,id:'f:'+f.no,name:[`ظاهرة ${f.no}`,`Feature ${f.no}`]});f.a.forEach(it=>out.push({k:'a',o:it,f,id:'a:'+it.n,name:[dispCode('a',it.n,false)+' '+it.t,dispCode('a',it.n,false)+' '+it.t]}))});return out}
+function renderDrone(){const D=S.drone,PG=pgrid(),H=drH();
+  $('drPts').innerHTML=D.cp.map((p,i)=>`<li class="${p.px?'done':''}${drPick&&drPick.t==='cp'&&drPick.i===i?' on':''}"><b>${i+1}</b><select data-cps="${i}" aria-label="${L('المربع','Square')} ${i+1}" class="ltr">${PG.map(q=>`<option ${q.id===p.sq?'selected':''}>${q.id}</option>`).join('')}</select><select data-cpc="${i}" aria-label="${L('الركن','Corner')} ${i+1}">${CORN.map(c=>`<option value="${c[0]}" ${c[0]===p.c?'selected':''}>${L(...c[1])}</option>`).join('')}</select><button type="button" class="btn ghost" data-cpp="${i}" ${drImg?'':'disabled'}>${drPick&&drPick.t==='cp'&&drPick.i===i?L('المسه على الصورة الآن','Tap it on the image now'):p.px?L('أعد تحديده','Place again'):L('حدّده على الصورة','Place on the image')}</button></li>`).join('');
+  const nset=D.cp.filter(p=>p.px).length;
+  $('drMsg').textContent=!drImg?L('اختر الصورة أولاً.','Choose the image first.'):nset<4?L(`حُددت ${nset} من 4 نقاط.`,`${nset} of 4 points placed.`):H?L('طابقت الشبكة الصورة. كل ما له موضع يُرسم الآن في مكانه.','The grid matches the image. Everything with a position is drawn in place.'):L('النقاط لا تصنع شكلاً صحيحاً. تأكد أن كل نقطة على الركن الذي اخترته، وأن الأركان متباعدة.','The points do not make a valid shape. Check that each point is on the corner you chose and that the corners are far apart.');
+  $('drOpts').innerHTML=DRO.map(([k,t])=>`<label class="chip"><input type="checkbox" id="dro-${k}" data-dro="${k}" ${D.opt[k]?'checked':''}><span>${L(...t)}</span></label>`).join('');
+  const how={ts:L('بإحداثيات','by coordinates'),gps:L('من موقع الجوال','from phone location'),tap:L('وُضع باللمس','placed by tap')},ro=S.role==='read';
+  $('drUn').innerHTML=drItems().map(x=>{const l=locOf(x.o,x.k!=='f'),on=drPick&&drPick.id===x.id;return `<li class="${l?'ok':''}${on?' on':''}"><span>${esc(L(...x.name))}</span><small>${l?how[l.how]:L('داخل مربعها، بلا موضع دقيق','Inside its square, no exact position')}</small>${ro||(l&&l.how!=='tap')?'':`<button type="button" class="qrb" data-drp="${x.id}" ${H?'':'disabled'}>${on?L('المس مكانه','Tap its place'):l?L('غيّر موضعه','Move it'):L('ضعه','Place it')}</button>${l?`<button type="button" class="qrb" data-drx="${x.id}">${L('أزل','Remove')}</button>`:''}`}</li>`}).join('');
+  $('drStage').classList.toggle('pick',!!drPick);$('drSave').disabled=$('drPrint').disabled=!drImg;$('drInfo').textContent=drImg?L(`الصورة: ${D.name||''}، ${drImg.width} × ${drImg.height} بكسل.`,`Image: ${D.name||''}, ${drImg.width} × ${drImg.height} px.`):'';
+  drawDrone()}
+function drawDrone(){const c=$('drC'),D=S.drone;if(!drImg){c.hidden=true;$('drHint').hidden=false;return}c.hidden=false;$('drHint').hidden=true;
+  const W=drImg.width,Hh=drImg.height;c.width=W;c.height=Hh;const x=c.getContext('2d'),k=Math.max(W,Hh)/1400,o=D.opt,H=drH(),font=(s,w)=>`${w||600} ${Math.round(s)}px "IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif`,rtl=S.lang!=='en';
+  x.drawImage(drImg,0,0);x.lineJoin='round';
+  const txt=(t,X,Y,s,col,al)=>{x.font=font(s,700);x.textAlign=al||'center';x.direction=rtl?'rtl':'ltr';x.lineWidth=Math.max(2,s/5);x.strokeStyle='rgba(20,14,8,.85)';x.strokeText(t,X,Y);x.fillStyle=col||'#fff';x.fillText(t,X,Y)};
+  if(H){const M=S.project.members,sz=parseFloat(S.project.sq)||5,PG=pgrid();
+    const opened=id=>nid(id) in ACTN||M.some(m=>m.sq===id);
+    if(o.sq)PG.forEach(q=>{const P=[[0,0],[1,0],[1,1],[0,1]].map(([a,b])=>hp(H,q.u+a,q.v+b));x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.closePath();
+      const op=opened(q.id);if(op){x.fillStyle='rgba(107,68,35,.30)';x.fill()}x.strokeStyle=op?'#FFE9C2':'rgba(255,255,255,.6)';x.lineWidth=(op?3:1.4)*k;x.stroke();
+      const side=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),fs=Math.max(9*k,Math.min(side/5,26*k)),cx=(P[0][0]+P[2][0])/2,cy=(P[0][1]+P[2][1])/2;
+      if(op){const a=hp(H,q.u+.5,q.v+.2);txt(q.id,a[0],a[1]+fs*.35,fs*.8,'#fff')}else if(side>40*k)txt(q.id,cx,cy+fs*.35,fs,'rgba(255,255,255,.85)');
+      if(o.team&&op){const t=M.filter(m=>m.sq===q.id).map(m=>m.name.split(' ')[0]).join(L('، ',', '));const a=hp(H,q.u+.5,q.v+.68);if(t)txt(t,a[0],a[1]+fs*.2,fs*.5,'#FFE9C2')}});
+    const sideAt=(u,v)=>{const a=hp(H,u,v),b=hp(H,u+1,v);return Math.hypot(b[0]-a[0],b[1]-a[1])};
+    const stack={};const slot=(sqId,u0,v0,row)=>{const key=sqId+row;const i=stack[key]=(stack[key]||0)+1;return [u0+.14+((i-1)%5)*.18,v0+(row?.87:.42)+Math.floor((i-1)/5)*(row?-.12:.15)]};
+    const feats=[];if(o.feat)S.features.forEach(f=>{const l=locOf(f,false);let uv=l&&l.uv,ap=!l;if(!uv){const b=sqUV('E-10');if(!b)return;uv=slot('E10',b[0],b[1],0)}feats.push({f,uv,ap})});
+    feats.forEach(({f,uv,ap})=>{const [px,py]=hp(H,...uv),r=Math.max(10*k,Math.min(sideAt(...uv)*.075,22*k));x.beginPath();x.arc(px,py,r,0,7);x.fillStyle=NCOL[f.nature]||NCOL.other;x.fill();x.lineWidth=2.4*k;x.strokeStyle='#fff';if(ap)x.setLineDash([4*k,3*k]);x.stroke();x.setLineDash([]);x.font=font(r*1.05,700);x.fillStyle='#fff';x.textAlign='center';x.direction='ltr';x.fillText(String(f.no),px,py+r*.38)});
+    if(o.finds)S.features.forEach(f=>f.a.forEach(it=>{const l=locOf(it,true);let uv=l&&l.uv,ap=!l;if(!uv){const b=sqUV('E-10');if(!b)return;uv=slot('E10',b[0],b[1],1)}
+      const [px,py]=hp(H,...uv),r=Math.max(8*k,Math.min(sideAt(...uv)*.055,16*k));x.beginPath();x.moveTo(px,py-r);x.lineTo(px+r,py);x.lineTo(px,py+r);x.lineTo(px-r,py);x.closePath();x.fillStyle='#F2C230';x.fill();x.lineWidth=2*k;x.strokeStyle='#2A2018';if(ap)x.setLineDash([3*k,2*k]);x.stroke();x.setLineDash([]);
+      x.font=font(r*.95,700);x.direction='ltr';x.textAlign='left';x.lineWidth=3*k;x.strokeStyle='rgba(20,14,8,.85)';const t=dispCode('a',it.n,false);x.strokeText(t,px+r*1.2,py+r*.35);x.fillStyle='#fff';x.fillText(t,px+r*1.2,py+r*.35)}));
+    const PGc=PG.reduce((a,q)=>[a[0]+q.u+.5,a[1]+q.v+.5],[0,0]).map(v=>v/PG.length);
+    if(o.north){const a=hp(H,PGc[0],PGc[1]),b=hp(H,PGc[0],PGc[1]-1),L0=Math.hypot(b[0]-a[0],b[1]-a[1])||1,ux=(b[0]-a[0])/L0,uy=(b[1]-a[1])/L0,cx=rtl?70*k:W-70*k,cy=(o.title?120:70)*k,s=42*k;
+      x.save();x.translate(cx,cy);x.beginPath();x.arc(0,0,s*1.25,0,7);x.fillStyle='rgba(255,252,246,.88)';x.fill();x.rotate(Math.atan2(uy,ux)+Math.PI/2);
+      x.beginPath();x.moveTo(0,-s*.45);x.lineTo(s*.4,s*.8);x.lineTo(0,s*.5);x.lineTo(-s*.4,s*.8);x.closePath();x.fillStyle='#2A2018';x.fill();x.font=font(s*.55,700);x.textAlign='center';x.direction='ltr';x.fillStyle='#9C3D1C';x.fillText('N',0,-s*.55);x.restore()}
+    if(o.scale){const mpp=sz/sideAt(PGc[0],PGc[1]),nice=[1,2,5,10,20,25,50,100,200,500].filter(v=>v/mpp<=W*.22).pop()||1,len=nice/mpp,X0=rtl?W-40*k-len:40*k,Y0=Hh-40*k;
+      x.fillStyle='rgba(255,252,246,.9)';x.fillRect(X0-14*k,Y0-46*k,len+28*k,60*k);x.fillStyle='#2A2018';x.fillRect(X0,Y0-10*k,len,10*k);x.fillStyle='#fff';x.fillRect(X0+len/2,Y0-10*k+2*k,len/2-2*k,6*k);
+      x.font=font(18*k,700);x.textAlign='center';x.direction='ltr';x.fillStyle='#2A2018';x.fillText(nice+(rtl?' م':' m'),X0+len/2,Y0-18*k)}
+    if(o.legend){const nats=[...new Set(feats.map(z=>z.f.nature).filter(Boolean))],rows=nats.map(n=>['c',NCOL[n]||NCOL.other,L((NATURE.find(z=>z[0]===n)||[])[1]||n,DICT[(NATURE.find(z=>z[0]===n)||[])[1]]||n)]);
+      if(o.finds)rows.push(['d','#F2C230',L('معثورة','Object')]);if(o.sq)rows.push(['s','',L('مربع مفتوح','Opened square')]);if(feats.some(z=>z.ap))rows.push(['a','',L('داخل مربعه، بلا موضع دقيق','In its square, no exact position')]);
+      x.font=font(17*k,600);const lw=Math.max(...rows.map(r=>x.measureText(r[2]).width))+70*k,lh=30*k,bh=rows.length*lh+24*k,bx=rtl?24*k:W-24*k-lw,by=Hh-(o.scale?120:24)*k-bh;
+      x.fillStyle='rgba(255,252,246,.92)';x.fillRect(bx,by,lw,bh);rows.forEach((r,i)=>{const yy=by+18*k+i*lh+lh/2,ix=rtl?bx+lw-26*k:bx+26*k;x.lineWidth=2*k;x.setLineDash([]);
+        if(r[0]==='c'){x.beginPath();x.arc(ix,yy,9*k,0,7);x.fillStyle=r[1];x.fill()}else if(r[0]==='d'){x.beginPath();x.moveTo(ix,yy-9*k);x.lineTo(ix+9*k,yy);x.lineTo(ix,yy+9*k);x.lineTo(ix-9*k,yy);x.closePath();x.fillStyle=r[1];x.fill();x.strokeStyle='#2A2018';x.stroke()}
+        else if(r[0]==='s'){x.fillStyle='rgba(107,68,35,.45)';x.fillRect(ix-9*k,yy-9*k,18*k,18*k);x.strokeStyle='#6B4423';x.strokeRect(ix-9*k,yy-9*k,18*k,18*k)}else{x.beginPath();x.arc(ix,yy,9*k,0,7);x.setLineDash([3*k,2*k]);x.strokeStyle='#2A2018';x.stroke();x.setLineDash([])}
+        x.fillStyle='#2A2018';x.font=font(17*k,600);x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';x.fillText(r[2],rtl?ix-20*k:ix+20*k,yy+6*k)})}}
+  if(o.title){const P=S.project,t=[P.site,P.season?L('الموسم ','Season ')+P.season:'',fmtD(todayL())].filter(Boolean).join(L('، ',', '));x.fillStyle='rgba(42,32,24,.78)';x.fillRect(0,0,W,56*k);x.font=font(26*k,700);x.fillStyle='#FFF4E0';x.direction=rtl?'rtl':'ltr';x.textAlign=rtl?'right':'left';x.fillText(t,rtl?W-24*k:24*k,37*k)}
+  D.cp.forEach((p,i)=>{if(!p.px)return;const [X,Y]=p.px,s=16*k;x.lineWidth=3*k;x.strokeStyle='#fff';x.beginPath();x.moveTo(X-s,Y);x.lineTo(X+s,Y);x.moveTo(X,Y-s);x.lineTo(X,Y+s);x.stroke();x.lineWidth=1.5*k;x.strokeStyle='#D0021B';x.stroke();
+    x.beginPath();x.arc(X+s*1.2,Y-s*1.2,11*k,0,7);x.fillStyle='#D0021B';x.fill();x.font=font(14*k,700);x.fillStyle='#fff';x.textAlign='center';x.direction='ltr';x.fillText(String(i+1),X+s*1.2,Y-s*1.2+5*k)})}
+function drOut(ar,en){$('drOut').textContent=L(ar,en)}
+async function drExport(kind){if(!drImg)return;const pk=drPick;drPick=null;drawDrone();const c=$('drC'),name='tanqib-drone-'+todayL();drPick=pk;const P=nativeLP();
+  if(kind==='print'){if(!P){drOut('الطباعة تعمل في تطبيق الجوال فقط.','Printing works in the phone app only.');return}try{await P.print({image:c.toDataURL('image/jpeg',.92),name,color:true});drOut('اختر الطابعة أو احفظها PDF من نافذة الطباعة.','Pick a printer, or save as PDF, in the print window.')}catch(e){drOut('تعذرت الطباعة.','Could not print.')}return}
+  const data=c.toDataURL('image/jpeg',.92);
+  if(P&&P.shareFile){try{await P.shareFile({data:data.split(',')[1],name:name+'.jpg',mime:'image/jpeg',title:L('احفظ الصورة أو أرسلها إلى','Save or send the image to')});drOut('اختر أين تحفظ الصورة أو ترسلها.','Choose where to save or send the image.')}catch(e){drOut('تعذر الحفظ.','Could not save.')}return}
+  const a=document.createElement('a');a.href=data;a.download=name+'.jpg';document.body.appendChild(a);a.click();a.remove();drOut('نزلت الصورة باسم '+name+'.jpg.','The image was saved as '+name+'.jpg.')}
+function wireDrone(){
+  $('drIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const url=URL.createObjectURL(f),im=new Image();drOut('تُجهز الصورة…','Preparing the image…');
+    im.onload=async()=>{const M=2400,s=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);
+      const data=c.toDataURL('image/jpeg',.88),ok=await idbSet('drone',data);S.drone.cp.forEach(p=>delete p.px);S.drone.name=f.name.slice(0,80);drPick={t:'cp',i:0};logA('رفع صورة الدرون','Uploaded the drone image');persist();
+      drOut(ok?'حُفظت الصورة على الجهاز. الآن المس النقطة 1 على الصورة.':'الصورة معروضة، لكن تعذر حفظها على الجهاز. الآن المس النقطة 1 على الصورة.',ok?'The image is saved on the device. Now tap point 1 on the image.':'The image is shown but could not be saved on the device. Now tap point 1 on the image.');
+      const im2=new Image();im2.onload=()=>{drImg=im2;renderDrone()};im2.src=data};
+    im.onerror=()=>{URL.revokeObjectURL(url);drOut('تعذرت قراءة الصورة. جرّب ملف JPG أو PNG.','Could not read the image. Try a JPG or PNG file.')};im.src=url});
+  $('drPts').addEventListener('input',e=>{const t=e.target;if(t.dataset.cps!==undefined)S.drone.cp[+t.dataset.cps].sq=t.value;else if(t.dataset.cpc!==undefined)S.drone.cp[+t.dataset.cpc].c=t.value;else return;persist();renderDrone()});
+  $('drPts').addEventListener('click',e=>{const b=e.target.closest('[data-cpp]');if(!b)return;drPick={t:'cp',i:+b.dataset.cpp};drOut('المس الركن على الصورة.','Tap the corner on the image.');renderDrone();$('drStage').scrollIntoView({block:'nearest'})});
+  $('drOpts').addEventListener('input',e=>{const k=e.target.dataset.dro;if(!k)return;S.drone.opt[k]=e.target.checked?1:0;persist();drawDrone()});
+  $('drUn').addEventListener('click',e=>{const p=e.target.closest('[data-drp]'),r=e.target.closest('[data-drx]');
+    if(p){drPick={t:'it',id:p.dataset.drp};drOut('المس مكانه على الصورة.','Tap its place on the image.');renderDrone();$('drStage').scrollIntoView({block:'nearest'});return}
+    if(r){const x=drItems().find(z=>z.id===r.dataset.drx);if(x){delete x.o.pos;persist();renderDrone()}}});
+  $('drC').addEventListener('click',e=>{if(!drPick||!drImg)return;const c=$('drC'),R=c.getBoundingClientRect(),X=(e.clientX-R.left)*c.width/R.width,Y=(e.clientY-R.top)*c.height/R.height;
+    if(drPick.t==='cp'){const i=drPick.i;S.drone.cp[i].px=[+X.toFixed(1),+Y.toFixed(1)];const nx=S.drone.cp.findIndex(p=>!p.px);drPick=nx>=0?{t:'cp',i:nx}:null;
+      drOut(nx>=0?`حُددت النقطة ${i+1}. المس النقطة ${nx+1}.`:'حُددت النقاط الأربع.',nx>=0?`Point ${i+1} placed. Tap point ${nx+1}.`:'All four points placed.');if(nx<0)logA('طابق شبكة الحفرية على صورة الدرون','Matched the excavation grid to the drone image')}
+    else{const H=drH(),Hi=H&&hinv(H),x=drItems().find(z=>z.id===drPick.id);if(Hi&&x){const [u,v]=hp(Hi,X,Y);x.o.pos=[+u.toFixed(4),+v.toFixed(4)];logA(`وضع ${x.name[0]} على صورة الدرون`,`Placed ${x.name[1]} on the drone image`);drOut('وُضع في مكانه.','Placed.')}drPick=null}
+    persist();renderDrone()});
+  $('drSave').addEventListener('click',()=>drExport('share'));$('drPrint').addEventListener('click',()=>drExport('print'));
 }
 
 function start(d){
@@ -1394,7 +1696,8 @@ function start(d){
   S.project=Object.assign({},PDEF,S.project||{});if(!Array.isArray(S.project.members))S.project.members=[];
   S.project.members.forEach((m,i)=>{if(!m.id)m.id='m'+i+Date.now().toString(36)});S.att=S.att||{};S.attDate=S.attDate||todayL();
   if(!S.map)S.map={scale:70,rot:0,op:85,x:0,y:0};
-  buildStatic();wire();wireMap();wireMine();wireGrid();wireQR();wireSketch();wireBoard();if(S.reuse===false)$('reuse').checked=false;$('exWord').addEventListener('click',exportWord);$('exXls').addEventListener('click',exportExcel);$('repDays').addEventListener('input',e=>{S.repDay=e.target.value;renderReports();persist()});$('repSw').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b){S.repKind=b.dataset.rep;renderReports();persist()}});
+  S.log=S.log||[];S.drone=S.drone||DRDEF();S.project.appr=S.project.appr||'trn';if(S.user&&!S.uname)S.uname=String(S.user).split(/،|,/)[0].trim();
+  buildStatic();wire();wireMap();wireMine();wireGrid();wireQR();wireSketch();wireBoard();wireExtra();idbGet('drone').then(d=>{if(d)setDrImg(d)});if(S.reuse===false)$('reuse').checked=false;$('exWord').addEventListener('click',exportWord);$('exXls').addEventListener('click',exportExcel);$('repDays').addEventListener('input',e=>{S.repDay=e.target.value;renderReports();persist()});$('repSw').addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b){S.repKind=b.dataset.rep;renderReports();persist()}});
   document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)setLang(b.dataset.lang)});
   new MutationObserver(ms=>{if(S.lang!=='en')return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(trTree)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
   setLang(S.lang==='en'?'en':'ar');

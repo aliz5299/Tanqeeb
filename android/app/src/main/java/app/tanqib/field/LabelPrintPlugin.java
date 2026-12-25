@@ -37,7 +37,7 @@ public class LabelPrintPlugin extends Plugin {
             try {
                 PrintHelper helper = new PrintHelper(getActivity());
                 helper.setScaleMode(PrintHelper.SCALE_MODE_FIT);
-                helper.setColorMode(PrintHelper.COLOR_MODE_MONOCHROME);
+                helper.setColorMode(Boolean.TRUE.equals(call.getBoolean("color", false)) ? PrintHelper.COLOR_MODE_COLOR : PrintHelper.COLOR_MODE_MONOCHROME);
                 helper.printBitmap(name, bmp);
                 call.resolve();
             } catch (Exception e) {
