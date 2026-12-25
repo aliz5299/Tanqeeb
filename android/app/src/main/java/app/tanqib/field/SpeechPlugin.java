@@ -6,6 +6,8 @@ import android.os.Bundle;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.speech.tts.TextToSpeech;
+import java.util.Locale;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.PermissionState;
 import com.getcapacitor.Plugin;
@@ -20,6 +22,37 @@ import java.util.ArrayList;
 @CapacitorPlugin(name = "Speech", permissions = { @Permission(strings = { Manifest.permission.RECORD_AUDIO }, alias = "mic") })
 public class SpeechPlugin extends Plugin {
     private SpeechRecognizer sr;
+    private TextToSpeech tts;
+    private boolean ttsReady;
+
+    /** Reads text aloud with the phone's text-to-speech voice. */
+    @PluginMethod
+    public void speak(PluginCall call) {
+        final String text = call.getString("text", "");
+        final String lang = call.getString("lang", "ar-SA");
+        getActivity().runOnUiThread(() -> {
+            if (tts == null) {
+                tts = new TextToSpeech(getContext(), st -> {
+                    ttsReady = st == TextToSpeech.SUCCESS;
+                    if (ttsReady) say(text, lang, call); else call.reject("tts");
+                });
+            } else if (ttsReady) say(text, lang, call);
+            else call.reject("tts");
+        });
+    }
+
+    private void say(String text, String lang, PluginCall call) {
+        int r = tts.setLanguage(Locale.forLanguageTag(lang));
+        if (r == TextToSpeech.LANG_MISSING_DATA || r == TextToSpeech.LANG_NOT_SUPPORTED) { call.reject("lang"); return; }
+        tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tanqib");
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void stopSpeak(PluginCall call) {
+        if (tts != null) tts.stop();
+        call.resolve();
+    }
 
     @PluginMethod
     public void available(PluginCall call) {
