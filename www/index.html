@@ -1583,6 +1583,7 @@ function applyMap(){const m=S.map,sv=$('gridSvg');if(!sv)return;
   sv.style.transform=`translate(calc(-50% + ${m.x}px),calc(-50% + ${m.y}px)) rotate(${m.rot}deg)`;
   $('m-scale').value=m.scale;$('m-rot').value=m.rot;$('m-op').value=m.op}
 function route(){const h=location.hash;
+  if(/access_token|type=recovery|error_code/.test(h)){document.body.dataset.view='login';renderLogin();return}
   if(!PS.session){document.body.dataset.view='login';renderLogin();try{stopHere()}catch(e){}return}
   if(PS.session.pid&&(h==='#home')){leaveProject();return}
   if(!PS.session.pid||!S.user){document.body.dataset.view='home';renderHome();try{stopHere()}catch(e){}return}
@@ -2683,15 +2684,18 @@ const LocalAPI={
   async addMember(pid,tel,role){const p=plProj(pid),u=plUser(tel);p.members=p.members||[];p.members.push({tel,role,st:u&&u.hash?'pending':'invited',at:Date.now()});return OK()},
   async delMember(pid,tel){const p=plProj(pid);p.members=p.members.filter(m=>m.tel!==tel);return OK()},
   async activate(pid,tel,role){const m=plProj(pid).members.find(x=>x.tel===tel);m.role=role;m.st='active';m.from=plToday();const u=plUser(tel);if(u)u.active=true;return OK()},
-  async signOut(){},
+  async signOut(){},async adminReset(){return E('local')},async setNewPassword(){return E('local')},
   async pull(){return OK()}
 };
 const SBAPI={
   async hasAdmin(){const {data,error}=await sbc().rpc('has_admin');return error?true:!!data},
   async supWaiting(tel){const {data,error}=await sbc().rpc('sup_waiting',{p_tel:tel});return !error&&!!data},
-  async adminSetup(name,tel,pw){const {error}=await sbc().auth.signUp({email:telMail(tel),password:pw,options:{data:{name}}});if(error)return E(/registered/i.test(error.message)?'exists':'net');const r=await this.signIn(tel,pw);if(!r.ok)return r;await this.pull();
+  async adminSetup(name,tel,pw,mail){const {error}=await sbc().auth.signUp({email:mail,password:pw,options:{data:{name,tel}}});if(error&&!/registered/i.test(error.message))return E('net');const r=await this.signIn(tel,pw);if(!r.ok&&error)return E('exists');if(!r.ok)return r;await this.pull();
     const me=plUser(tel);if(!me||!me.adm){await this.signOut();return E('notadmin')}return OK()},
-  async signIn(tel,pw){const {error}=await sbc().auth.signInWithPassword({email:telMail(tel),password:pw});if(error)return E(/fetch|network/i.test(error.message)?'net':/confirm/i.test(error.message)?'confirm':'bad');return OK()},
+  async mailOf(tel){const {data,error}=await sbc().rpc('login_email',{p_tel:tel});return !error&&data?data:telMail(tel)},
+  async adminReset(tel){const m=await this.mailOf(tel);if(/@tanqib\.app$/.test(m))return E('noadmmail');const {error}=await sbc().auth.resetPasswordForEmail(m,{redirectTo:location.origin+location.pathname});return error?E(/rate/i.test(error.message)?'rate':'net'):OK()},
+  async setNewPassword(pw){const {error}=await sbc().auth.updateUser({password:pw});if(error)return E('net');await sbc().auth.signOut();return OK()},
+  async signIn(tel,pw){const {error}=await sbc().auth.signInWithPassword({email:await this.mailOf(tel),password:pw});if(error)return E(/fetch|network/i.test(error.message)?'net':/confirm/i.test(error.message)?'confirm':'bad');return OK()},
   async register(tel,name,nid,pw){const {error}=await sbc().auth.signUp({email:telMail(tel),password:pw,options:{data:{name,nid}}});if(error)return E(/registered/i.test(error.message)?'exists':'net');await sbc().auth.signOut();return OK()},
   async supSet(tel,nid,pw){const {error}=await sbc().auth.signUp({email:telMail(tel),password:pw,options:{data:{nid}}});if(error)return E(/registered/i.test(error.message)?'exists':'net');const r=await this.signIn(tel,pw);if(!r.ok)return r;
     const {data:pr}=await sbc().from('projects').select('sup_name').eq('sup_tel',tel).limit(1);if(pr&&pr[0]){const {data:{user}}=await sbc().auth.getUser();await sbc().from('profiles').update({name:pr[0].sup_name}).eq('id',user.id)}return OK()},
@@ -2714,7 +2718,7 @@ const SBAPI={
     PS.users=Object.values(users);PS.projects=projects;PS.me=me?me.tel:null;platSave();return OK()}
 };
 const API=new Proxy({},{get:(_,k)=>(sbc()?SBAPI:LocalAPI)[k].bind(sbc()?SBAPI:LocalAPI)});
-const apiErr=c=>c==='net'?L('تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.','Could not reach the server. Check the internet and try again.'):c==='exists'?L('هذا الرقم مسجل. ادخل بكلمة مرورك.','This number is registered. Sign in with your password.'):c==='noaccount'?L('لا يوجد حساب بهذا الرقم.','There is no account with this number.'):c==='confirm'?L('الحساب يحتاج تأكيد البريد. أوقف خيار Confirm email في إعدادات Supabase.','The account needs e-mail confirmation. Turn off Confirm email in the Supabase settings.'):c==='notadmin'?L('هذا الحساب ليس مدير منصة.','This account is not a platform admin.'):L('رقم الجوال أو كلمة المرور غير صحيحة.','The mobile number or password is not correct.');
+const apiErr=c=>c==='net'?L('تعذّر الاتصال بالخادم. تأكد من الإنترنت وحاول مرة أخرى.','Could not reach the server. Check the internet and try again.'):c==='exists'?L('هذا الرقم مسجل. ادخل بكلمة مرورك.','This number is registered. Sign in with your password.'):c==='noaccount'?L('لا يوجد حساب بهذا الرقم.','There is no account with this number.'):c==='noadmmail'?L('لا يوجد بريد مسجل لهذا الرقم، أو هو ليس مدير منصة.','There is no e-mail for this number, or it is not a platform admin.'):c==='rate'?L('طلبات كثيرة. انتظر قليلاً ثم حاول.','Too many requests. Wait a little, then try again.'):c==='local'?L('هذه الميزة تعمل مع الخادم فقط.','This works only with the server.'):c==='confirm'?L('الحساب يحتاج تأكيد البريد. أوقف خيار Confirm email في إعدادات Supabase.','The account needs e-mail confirmation. Turn off Confirm email in the Supabase settings.'):c==='notadmin'?L('هذا الحساب ليس مدير منصة.','This account is not a platform admin.'):L('رقم الجوال أو كلمة المرور غير صحيحة.','The mobile number or password is not correct.');
 
 // ===== Platform: accounts, projects and memberships =====
 // All of this lives in one store so it can move to the server (Supabase) later without touching the screens.
@@ -2757,9 +2761,14 @@ function renderLogin(){const c=plCard();if(!c)return;let box=$('plLogin');if(!bo
     <form id="plForm" data-k="sup" novalidate>${tel('pl-tel')}${pw('pl-pw')}${err}<button class="btn" type="submit">${L('دخول','Sign in')}</button></form>
     <button type="button" class="linkb plcenter" data-plm="reset">${L('نسيت كلمة المرور؟','Forgot your password?')}</button>`;
   else if(m==='adm'&&noAdm)h=`<h2 class="ltitle">${L('إنشاء حساب مدير المنصة','Create the platform admin account')}</h2><p class="lhint">${L('أول حساب في المنصة. يضيف مدير المنصة المشاريع ومشرفيها.','The first account on the platform. The platform admin adds projects and their supervisors.')}</p>
-    <form id="plForm" data-k="admset" novalidate>${f('pl-name',L('الاسم','Name'),'text','autocomplete="name"')}${tel('pl-tel')}${pw('pl-pw',L('كلمة المرور، 8 على الأقل','Password, at least 8'),'new-password')}${pw('pl-pw2',L('أعد كتابة كلمة المرور','Repeat the password'),'new-password')}${err}<button class="btn" type="submit">${L('إنشاء الحساب','Create the account')}</button></form>`;
+    <form id="plForm" data-k="admset" novalidate>${f('pl-name',L('الاسم','Name'),'text','autocomplete="name"')}${tel('pl-tel')}<div class="fld"><label for="pl-mail">${L('البريد الإلكتروني','E-mail')}</label><input id="pl-mail" type="email" class="ltr" autocomplete="email"><small class="plsmall">${L('لاستعادة كلمة المرور إن نسيتها.','To recover the password if you forget it.')}</small></div>${pw('pl-pw',L('كلمة المرور، 8 على الأقل','Password, at least 8'),'new-password')}${pw('pl-pw2',L('أعد كتابة كلمة المرور','Repeat the password'),'new-password')}${err}<button class="btn" type="submit">${L('إنشاء الحساب','Create the account')}</button></form><button type="button" class="linkb plcenter" id="plHaveAcc">${L('لدي حساب، أريد الدخول','I have an account, sign me in')}</button>`;
   else if(m==='adm')h=`<h2 class="ltitle">${L('دخول مدير المنصة','Platform admin sign-in')}</h2><p class="lhint">${L('أدخل رقم الجوال وكلمة المرور.','Enter your mobile number and password.')}</p>
-    <form id="plForm" data-k="adm" novalidate>${tel('pl-tel')}${pw('pl-pw')}${err}<button class="btn" type="submit">${L('دخول','Sign in')}</button></form>`;
+    <form id="plForm" data-k="adm" novalidate>${tel('pl-tel')}${pw('pl-pw')}${err}<button class="btn" type="submit">${L('دخول','Sign in')}</button></form><button type="button" class="linkb plcenter" data-plm="admreset">${L('نسيت كلمة المرور؟','Forgot your password?')}</button>`;
+  else if(m==='admreset')h=`<h2 class="ltitle">${L('استعادة كلمة مرور مدير المنصة','Recover the platform admin password')}</h2><p class="lhint">${L('نرسل رابطاً إلى بريدك الإلكتروني المسجل لتعيين كلمة مرور جديدة.','We send a link to your registered e-mail to set a new password.')}</p>
+    <form id="plForm" data-k="admreset" novalidate>${tel('pl-tel')}${err}<button class="btn" type="submit">${L('أرسل الرابط','Send the link')}</button></form><button type="button" class="linkb plcenter" data-plm="adm">${L('رجوع','Back')}</button>`;
+  else if(m==='admsent')h=`<div class="plpend"><div class="plic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B4423" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><h3>${L('أرسلنا الرابط إلى بريدك','We sent the link to your e-mail')}</h3><p>${L('افتح الرسالة واضغط الرابط، ثم اكتب كلمة مرور جديدة.','Open the message, tap the link, then enter a new password.')}</p></div><button class="btn" type="button" data-plm="adm">${L('العودة إلى الدخول','Back to sign-in')}</button>`;
+  else if(m==='newpw')h=`<h2 class="ltitle">${L('كلمة مرور جديدة','New password')}</h2><p class="lhint">${L('اكتب كلمة المرور الجديدة لحساب مدير المنصة.','Enter the new password for the platform admin account.')}</p>
+    <form id="plForm" data-k="newpw" novalidate>${pw('pl-pw',L('كلمة المرور، 8 على الأقل','Password, at least 8'),'new-password')}${pw('pl-pw2',L('أعد كتابة كلمة المرور','Repeat the password'),'new-password')}${err}<button class="btn" type="submit">${L('حفظ','Save')}</button></form>`;
   else if(m==='supset')h=`<h2 class="ltitle">${L('أنشئ كلمة المرور','Create your password')}</h2><p class="lhint">${L('عيّنك مدير المنصة مشرفاً على مشروع. أنشئ كلمة مرورك لتدخل.','The platform admin assigned you as a project supervisor. Create your password to sign in.')}</p>
     <form id="plForm" data-k="supset" novalidate>${tel('pl-tel')}${f('pl-nid',L('رقم الهوية','National ID'),'text','inputmode="numeric" class="ltr"')}${pw('pl-pw',L('كلمة المرور، 8 على الأقل','Password, at least 8'),'new-password')}${pw('pl-pw2',L('أعد كتابة كلمة المرور','Repeat the password'),'new-password')}${err}<button class="btn" type="submit">${L('حفظ والدخول','Save and sign in')}</button></form><button type="button" class="linkb plcenter" data-plm="sup">${L('رجوع','Back')}</button>`;
   else if(m==='reg')h=`<h2 class="ltitle">${L('تسجيل حساب جديد','New account')}</h2><p class="lhint">${L('أدخل بياناتك لإنشاء الحساب.','Enter your details to create the account.')}</p>
@@ -2774,11 +2783,14 @@ async function plSubmit(k){const v=id=>($(id)?$(id).value.trim():''),err=t=>{con
   const btn=document.querySelector('#plForm button[type=submit]');const busy=b=>{if(btn)btn.disabled=b};
   const now=Date.now(),lk=plTries[tel];if(lk&&lk.until>now){err(L(`محاولات كثيرة. انتظر ${Math.ceil((lk.until-now)/1000)} ثانية.`,`Too many tries. Wait ${Math.ceil((lk.until-now)/1000)} seconds.`));return}
   const bad=(c)=>{if(c&&c!=='bad'){err(apiErr(c));return}const t=plTries[tel]=plTries[tel]||{n:0,until:0};t.n++;if(t.n>=5){t.n=0;t.until=Date.now()+30000}err(apiErr('bad'))};
+  const chkNew0=()=>{if(pw.length<8){err(L('كلمة المرور 8 أحرف على الأقل.','The password needs at least 8 characters.'));return false}if(pw!==$('pl-pw2').value){err(L('كلمتا المرور غير متطابقتين.','The passwords do not match.'));return false}return true};
+  if(k==='newpw'){if(!chkNew0())return;busy(true);const r=await API.setNewPassword(pw);busy(false);if(!r.ok){err(apiErr(r.code));return}plMode='adm';plMsg='';renderLogin();const e=$('plErr');if(e){e.style.color='var(--ok)';e.textContent=L('تغيّرت كلمة المرور. ادخل بها الآن.','The password was changed. Sign in with it now.')}return}
   if(!/^5\d{8}$/.test(tel)){err(L('اكتب رقم جوال صحيحاً يبدأ بـ 05.','Enter a valid mobile number starting with 05.'));return}
   const chkNew=()=>{if(pw.length<8){err(L('كلمة المرور 8 أحرف على الأقل.','The password needs at least 8 characters.'));return false}if(pw!==$('pl-pw2').value){err(L('كلمتا المرور غير متطابقتين.','The passwords do not match.'));return false}return true};
   const go=async(kind)=>{PS.session={kind,tel};platSave();await API.pull();location.hash='#home';route()};
   busy(true);try{
-  if(k==='admset'){const name=v('pl-name');if(!name){err(L('اكتب الاسم.','Enter the name.'));return}if(!chkNew())return;const r=await API.adminSetup(name,tel,pw);if(!r.ok){err(apiErr(r.code));return}PS.hasAdm=true;await go('adm');return}
+  if(k==='admreset'){const r=await API.adminReset(tel);if(!r.ok){err(apiErr(r.code));return}plMode='admsent';renderLogin();return}
+  if(k==='admset'){const name=v('pl-name'),mail=v('pl-mail');if(!name){err(L('اكتب الاسم.','Enter the name.'));return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){err(L('اكتب بريداً إلكترونياً صحيحاً.','Enter a valid e-mail.'));return}if(!chkNew())return;const r=await API.adminSetup(name,tel,pw,mail);if(!r.ok){err(apiErr(r.code));return}PS.hasAdm=true;await go('adm');return}
   if(k==='reg'){const name=v('pl-name'),nid=v('pl-nid').replace(/\D/g,'');if(!name){err(L('اكتب الاسم الكامل.','Enter your full name.'));return}if(nid.length!==10){err(L('رقم الهوية 10 أرقام.','The national ID has 10 digits.'));return}if(!chkNew())return;
     const r=await API.register(tel,name,nid,pw);if(!r.ok){err(apiErr(r.code));return}platSave();plPend={name,tel};plMode='pending';renderLogin();return}
   if(k==='reset'){if(!chkNew())return;const r=await API.requestReset(tel,pw);if(!r.ok){err(apiErr(r.code));return}platSave();plMode='resetsent';renderLogin();return}
@@ -2868,6 +2880,7 @@ async function platSignOut(){PS.session=null;platSave();try{await API.signOut()}
 function wirePlat(){
   document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-go]');if(!t||!t.closest('.homev,.gate.login'))return;
     if(t.dataset.plm){plMode=t.dataset.plm;renderLogin();return}
+    if(t.id==='plHaveAcc'){PS.hasAdm=true;plMode='adm';renderLogin();return}
     if(t.id==='plOut'){platSignOut();return}
     if(t.dataset.go){location.hash=t.dataset.go;return}
     if(t.dataset.enter){enterProject(t.dataset.enter);return}
@@ -2888,6 +2901,7 @@ function wirePlat(){
   document.addEventListener('submit',e=>{if(e.target.id!=='plForm')return;e.preventDefault();plSubmit(e.target.dataset.k)});
   // keep the cache fresh: on start, when coming back online, and every minute while the home screen is open
   const refresh=async()=>{if(!PS.session||!sbc())return;const r=await API.pull();if(r.ok&&document.body.dataset.view==='home')renderHome();if(r.code==='noauth'){PS.session=null;platSave();route()}};
+  if(sbc()){sbc().auth.onAuthStateChange(ev=>{if(ev==='PASSWORD_RECOVERY'){PS.session=null;platSave();plMode='newpw';history.replaceState(null,'',location.pathname);document.body.dataset.view='login';renderLogin()}})}
   setTimeout(refresh,300);window.addEventListener('online',refresh);setInterval(()=>{if(document.body.dataset.view==='home')refresh()},60000);
 }
 let plJust=null;
