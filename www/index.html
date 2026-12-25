@@ -627,7 +627,7 @@ section .card,.lcard,.fieldcard,.plcard{background:var(--g-card);box-shadow:0 1p
     </form>
     <button type="button" class="linkb dev" id="devLogin">دخول المطوّر</button>
     <a class="apkdl" id="apkDl" href="https://github.com/aliz5299/Tanqeeb/releases/download/latest/tanqib.apk" download><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span>Download تطبيق أندرويد</span></a>
-    <p class="credit"><span>فكرة وتطوير</span> <a href="https://faculty.ksu.edu.sa/ar/aalzahrani15" target="_blank" rel="noopener"><b>د. علي الزهراني</b></a> <span class="ltr cy">© 2026</span><span class="appver">الإصدار <span class="ltr">0.9.2</span></span></p>
+    <p class="credit"><span>فكرة وتطوير</span> <a href="https://faculty.ksu.edu.sa/ar/aalzahrani15" target="_blank" rel="noopener"><b>د. علي الزهراني</b></a> <span class="ltr cy">© 2026</span><span class="appver">الإصدار <span class="ltr">0.9.3</span></span></p>
   </div>
 </section>
 
@@ -2798,7 +2798,7 @@ function oldVerHTML(){const P=oldPts();if(!P.length)return '';const V=P.filter(p
 
 const BI={pinplus:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',download:'<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',login:'<path d="M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4"/>',sheet:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',word:'<path d="M6 3h9l4 4v14H6z"/><path d="m9 11 1.5 6 1.5-4 1.5 4 1.5-6"/>',upload:'<path d="M12 20V9m-5 5 5-5 5 5M5 4h14"/>',drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8 8 2.5 2.5m5.5-2.5-2.5 2.5M8 16l2.5-2.5M16 16l-2.5-2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/>',plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>'};
 const bi=k=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">${BI[k]||''}</svg>`;
-const APP_VER='0.9.2';
+const APP_VER='0.9.3';
 const BIMAP=[[['صور من كاميرا خارجية','Photos from a camera'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['استيراد صور','Import photos'],'image'],[['صوّر','Photo'],'camera'],[['موقع جديد','New site'],'pinplus'],[['تم مسح المربع','Square surveyed'],'check'],[['سجّل مساري','ابدأ تسجيل مساري','Record my track','Start recording'],'route'],[['أوقف','Stop'],'route'],[['تصدير Excel','Export Excel','Excel'],'sheet'],[['تصدير Word','Export Word','Word'],'word'],[['تصدير Shapefile','Shapefile'],'file'],[['دخول','Sign in'],'login'],[['استيراد صور','Import photos'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['إدراج','Add '],'upload'],[['حفظ','احفظ','Save'],'check'],[['تسجيل جديد','Register'],'plus']];
 function addBi(root){(root||document).querySelectorAll('.btn,.filebtn,.fc-btn').forEach(b=>{if(b.querySelector(':scope>svg'))return;const t=b.textContent.trim();const m=BIMAP.find(([ks])=>ks.some(k=>t.startsWith(k)));if(m)b.insertAdjacentHTML('afterbegin',bi(t.includes('درون')||/drone/i.test(t)?'drone':m[1]))})}
 {let biT=0;new MutationObserver(()=>{if(biT)return;biT=requestAnimationFrame(()=>{biT=0;addBi()})}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',()=>addBi())}
@@ -3035,7 +3035,7 @@ function renderLogin(){const c=plCard();if(!c)return;let box=$('plLogin');if(!bo
   const pw=(id,lab,ac)=>f(id,lab||L('كلمة المرور','Password'),'password',`autocomplete="${ac||'current-password'}"`);
   const err='<p class="err" id="plErr" role="alert"></p>';
   let h='';
-  if(m==='mem')h=`<h2 class="ltitle">${L('تسجيل الدخول','Sign in')}</h2><p class="lhint">${noAdm?L('لا يوجد مدير منصة بعد. ابدأ من «دخول مدير المنصة».','There is no platform admin yet. Start from “Platform admin sign-in”.'):L('أدخل رقم الجوال وكلمة المرور.','Enter your mobile number and password.')}</p>
+  if(m==='mem')h=`<h2 class="ltitle">${L('تسجيل العضو','Member sign-in')}</h2><p class="lhint">${noAdm?L('لا يوجد مدير منصة بعد. ابدأ من «دخول مدير المنصة».','There is no platform admin yet. Start from “Platform admin sign-in”.'):L('أدخل رقم الجوال وكلمة المرور.','Enter your mobile number and password.')}</p>
     <form id="plForm" data-k="mem" novalidate>${tel('pl-tel')}${pw('pl-pw')}${err}<button class="btn" type="submit">${L('دخول','Sign in')}</button></form>
     <button type="button" class="linkb plcenter" data-plm="reset">${L('نسيت كلمة المرور؟','Forgot your password?')}</button><button type="button" class="linkb plcenter plreg" data-plm="reg">${L('تسجيل جديد','New registration')}</button>`;
   else if(m==='sup')h=`<h2 class="ltitle">${L('دخول المشرف','Supervisor sign-in')}</h2><p class="lhint">${L('أدخل رقم الجوال وكلمة المرور.','Enter your mobile number and password.')}</p>
