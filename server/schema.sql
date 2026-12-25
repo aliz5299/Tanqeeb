@@ -163,3 +163,11 @@ drop policy if exists ph_read on storage.objects;
 create policy ph_read on storage.objects for select using (bucket_id = 'photos' and (public.is_admin() or public.is_sup(split_part(name,'/',1)) or public.is_member(split_part(name,'/',1))));
 drop policy if exists ph_write on storage.objects;
 create policy ph_write on storage.objects for insert with check (bucket_id = 'photos' and (public.is_sup(split_part(name,'/',1)) or public.is_member(split_part(name,'/',1))));
+
+-- ---------- API access (needed when "grant API access to new tables" is off) ----------
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles, public.projects, public.members, public.records to authenticated;
+grant select on public.resets to authenticated;
+revoke execute on all functions in schema public from public, anon, authenticated;
+grant execute on function public.has_admin(), public.sup_waiting(text), public.request_reset(text,text) to anon, authenticated;
+grant execute on function public.decide_reset(text,boolean), public.member_people(text), public.reset_requests(), public.is_admin(), public.is_sup(text), public.is_member(text), public.my_tel() to authenticated;

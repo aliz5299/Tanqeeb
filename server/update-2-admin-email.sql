@@ -23,3 +23,4 @@ end $$;
 create or replace function public.login_email(p_tel text) returns text language sql stable security definer set search_path=public,auth as
 $$ select coalesce((select u.email from auth.users u join public.profiles p on p.id = u.id where p.tel = p_tel limit 1), p_tel || '@tanqib.app') $$;
 grant execute on function public.login_email(text) to anon, authenticated;
+-- (applied on the test server 25 Dec 2026, with the API grants added at the end of schema.sql)
