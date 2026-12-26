@@ -583,6 +583,17 @@ textarea.tnote{min-height:44px;height:44px}
 .cntrows{margin-top:6px}.fnd{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--line)}.fnd .st{display:flex;align-items:center;gap:8px;direction:ltr}.fnd .st button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);font-size:20px;cursor:pointer}.fnd .st b{min-width:32px;text-align:center;font-size:17px;font-family:'IBM Plex Sans Arabic',sans-serif}
 .cntadd{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.cntadd input{min-height:42px}
 html body .btn.redb.redb,html body .btn.sfclose.sfclose,html body #gpsOn.btn{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;box-shadow:none!important;color:#fff!important}
+
+.backbar{max-width:1180px;margin:10px auto 0;padding:0 16px;box-sizing:border-box}.backbar[hidden]{display:none}.homev .backbar{padding:0 18px;margin:4px 0 10px}
+.backb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 14px;border:1px solid var(--line);border-radius:10px;background:var(--sheet);font:inherit;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer}
+html[dir="ltr"] .backb svg{transform:scaleX(-1)}
+.plback,.plback2{display:none!important}
+body[data-view="login"] .backbar{display:none}
+
+.beta{display:inline-flex;align-items:center;gap:6px;align-self:center;margin-inline-start:10px;padding:3px 10px 3px 11px;border:1px solid rgba(242,196,109,.55);border-radius:999px;background:rgba(242,196,109,.12);color:#F2C46D;font-size:12.5px;font-weight:600;line-height:1.4;white-space:nowrap;font-family:'IBM Plex Sans Arabic',sans-serif}
+.beta::before{content:'';width:6px;height:6px;border-radius:50%;background:#F2C46D}
+.plbrand{display:flex;align-items:center}
+.llogo{flex-wrap:wrap}.lbw{flex-basis:100%;display:flex;justify-content:center;margin-top:6px}.lbw .beta{margin:0;color:#7A5A1E;background:#F6ECD7;border-color:#D9B877}.lbw .beta::before{background:#B8860B}
 .yesrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.redb{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;color:#fff!important}
 
 /* 0.9.5: قواعد الواجهة المعتمدة */
@@ -701,7 +712,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
 <section class="gate login" aria-labelledby="lg-t">
   <div class="card">
     <div class="lang" role="group" aria-label="اللغة"><button type="button" data-lang="ar">العربية</button><button type="button" data-lang="en">English</button></div>
-    <div class="llogo"><svg class="lmark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lmr"><rect x="2" y="2" width="96" height="96" rx="22"/></clipPath><pattern id="lmt" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L5 2 L10 10Z" fill="#C9A36B"/></pattern></defs><g clip-path="url(#lmr)"><rect width="100" height="100" fill="#2A2018"/><rect y="81" width="100" height="10" fill="url(#lmt)"/><rect y="91" width="100" height="9" fill="#6B4423"/><path d="M17 73 L41 33 Q47 28 53 31 L63 41 Q66 47 61 53 Z" fill="#E9D2A8"/><path d="M17 73 L41 33 Q44 31 47 31 L22 72 Z" fill="#FFF4E0" opacity=".55"/><path d="M57 47 L70 34" stroke="#C9A36B" stroke-width="5" stroke-linecap="round"/><path d="M69 35 L83 21" stroke="#9C6B3C" stroke-width="10" stroke-linecap="round"/></g></svg><div><h1 id="lg-t">تنقيب</h1><span class="len">TANQIB</span></div></div>
+    <div class="llogo"><svg class="lmark" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="lmr"><rect x="2" y="2" width="96" height="96" rx="22"/></clipPath><pattern id="lmt" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L5 2 L10 10Z" fill="#C9A36B"/></pattern></defs><g clip-path="url(#lmr)"><rect width="100" height="100" fill="#2A2018"/><rect y="81" width="100" height="10" fill="url(#lmt)"/><rect y="91" width="100" height="9" fill="#6B4423"/><path d="M17 73 L41 33 Q47 28 53 31 L63 41 Q66 47 61 53 Z" fill="#E9D2A8"/><path d="M17 73 L41 33 Q44 31 47 31 L22 72 Z" fill="#FFF4E0" opacity=".55"/><path d="M57 47 L70 34" stroke="#C9A36B" stroke-width="5" stroke-linecap="round"/><path d="M69 35 L83 21" stroke="#9C6B3C" stroke-width="10" stroke-linecap="round"/></g></svg><div><h1 id="lg-t">تنقيب</h1><span class="len">TANQIB</span></div><span class="lbw"><span class="beta" data-beta="1">نسخة تجريبية</span></span></div>
     <h2 class="ltitle">تسجيل الدخول</h2>
     <p id="loginHint" class="lhint"></p>
     <div class="lmode" role="group" aria-label="نوع الدخول"><button type="button" data-lm="mem" aria-pressed="true">عضو البعثة</button><button type="button" data-lm="sup" aria-pressed="false">مشرف البعثة</button></div>
@@ -747,7 +758,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
 </section>
 
 <header class="top">
-  <div class="brand" data-ic="trowel">تنقيب</div>
+  <div class="brand" data-ic="trowel">تنقيب</div><span class="beta" data-beta="1">نسخة تجريبية</span>
   <nav class="tabs" aria-label="شاشات التطبيق"><a href="#my-square" id="tab-mine" data-ic="square">مربعي</a><a href="#site-map" id="tab-map" data-ic="map">خريطة الموقع</a><a href="#report" id="tab-report" data-ic="report">التقرير اليومي</a><a href="#square-report" id="tab-rep" data-ic="doc">التقارير</a><a href="#supervisor" id="tab-sup" data-ic="team">لوحة المشرف</a><a href="#attendance" id="tab-att" data-ic="cal">التحضير</a><a href="#finance" id="tab-fin" data-ic="doc">المالية</a><a href="#conservation" id="tab-con" data-ic="brush">الترميم</a><a href="#photography" id="tab-pho" data-ic="camera">التصوير</a><a href="#drawing" id="tab-drw" data-ic="brush">الرسم</a><a href="#survey" id="tab-srv" data-ic="compass">المسح</a><a href="#members" id="tab-memb" data-ic="team">الأعضاء<b class="tabbadge" id="membBadge" hidden></b></a><a href="#project-setup" id="tab-setup" data-ic="sliders">بيانات المشروع</a><a href="#home" class="out" id="tab-home" data-ic="layers">مشاريعي</a><a href="#work" class="out" data-ic="swap">نوع العمل</a><a href="#login" class="out" id="tab-out" data-ic="exit">خروج</a></nav>
   <div style="flex:1"></div>
   <button class="btn ghost" type="button" id="scanTop" data-ic="qr" style="min-height:40px">مسح بطاقة</button>
@@ -756,6 +767,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
   <button class="net" id="net" type="button" tabindex="-1" aria-live="polite"><i></i><span id="netTxt">غير متصل</span></button>
 </header>
 <div class="band" aria-hidden="true"></div>
+<div class="backbar" id="backBar"><button type="button" class="backb" data-back="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bkt">رجوع</span></button></div>
 
 
 <main class="grid">
@@ -1313,7 +1325,7 @@ function trAttrs(el){for(const a of ['placeholder','aria-label','alt']){const v=
 function trTree(root){if(S.lang!=='en')return;if(root.nodeType===3){trNode(root);return}if(root.nodeType!==1||root.closest('script,style'))return;
   trAttrs(root);root.querySelectorAll('[placeholder],[aria-label],[alt]').forEach(trAttrs);
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())trNode(n)}
-function setLang(l){S.lang=l;document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
+function setLang(l){S.lang=l;setTimeout(()=>{try{betaL();updBack()}catch(e){}},0);document.documentElement.lang=l;document.documentElement.dir=l==='en'?'ltr':'rtl';
   if(l==='ar'){touched.forEach(n=>{if(n.isConnected&&n.__ar)n.nodeValue=n.__ar});touched.clear();
     for(const a of ['placeholder','aria-label','alt'])document.querySelectorAll('[data-ar-'+a+']').forEach(el=>{el.setAttribute(a,el.getAttribute('data-ar-'+a));el.removeAttribute('data-ar-'+a)})}
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));
@@ -1768,7 +1780,13 @@ function applyMap(){const m=S.map,sv=$('gridSvg');if(!sv)return;
   sv.style.width=m.scale+'%';sv.style.opacity=m.op/100;
   sv.style.transform=`translate(calc(-50% + ${m.x}px),calc(-50% + ${m.y}px)) rotate(${m.rot}deg)`;
   $('m-scale').value=m.scale;$('m-rot').value=m.rot;$('m-op').value=m.op}
-function route(){const h=location.hash;
+function backTarget(){const h=location.hash||'';if(!PS.session)return null;if(!PS.session.pid||!S.user)return h&&h!=='#home'?'#home':null;if(h==='#survey-settings'||h==='#project-setup')return '#home';const hf=homeFor();return h===hf||!h?'#home':hf}
+function betaL(){document.querySelectorAll('[data-beta]').forEach(x=>x.textContent=L('نسخة تجريبية','Beta version'))}
+function updBack(){betaL();const t=backTarget(),v=document.body.dataset.view;document.querySelectorAll('.bkt').forEach(x=>x.textContent=L('رجوع','Back'));const a=$('backBar');if(a)a.hidden=!t||v==='home'||v==='login';const hv=$('homeV');if(hv){let b=hv.querySelector('.backbar');if(t&&v==='home'){if(!b){b=document.createElement('div');b.className='backbar';b.id='backBar2';b.innerHTML=BKBTN;const pt=hv.querySelector('.pltop');pt?pt.after(b):hv.prepend(b)}b.querySelector('.bkt').textContent=L('رجوع','Back')}else if(b)b.remove()}}
+const BKBTN=`<button type="button" class="backb" data-back="1"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg><span class="bkt">رجوع</span></button>`;
+document.addEventListener('click',e=>{if(!e.target.closest('[data-back]'))return;const t=backTarget();if(t)location.hash=t});
+addEventListener('hashchange',()=>setTimeout(updBack,0));
+function route(){setTimeout(updBack,0);const h=location.hash;
   if(/access_token|type=recovery|error_code/.test(h)){document.body.dataset.view='login';renderLogin();return}
   if(!PS.session){document.body.dataset.view='login';renderLogin();try{stopHere()}catch(e){}return}
   if(PS.session.pid&&(h==='#home')){leaveProject();return}
@@ -3024,7 +3042,7 @@ function oldVerHTML(){const P=oldPts();if(!P.length)return '';const V=P.filter(p
 
 const BI={pinplus:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',download:'<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',login:'<path d="M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4"/>',sheet:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',word:'<path d="M6 3h9l4 4v14H6z"/><path d="m9 11 1.5 6 1.5-4 1.5 4 1.5-6"/>',upload:'<path d="M12 20V9m-5 5 5-5 5 5M5 4h14"/>',drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8 8 2.5 2.5m5.5-2.5-2.5 2.5M8 16l2.5-2.5M16 16l-2.5-2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/>',plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>'};
 const bi=k=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">${BI[k]||''}</svg>`;
-const APP_VER='0.9.5';
+const APP_VER='0.9.6';
 const BIMAP=[[['صور من كاميرا خارجية','Photos from a camera'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['استيراد صور','Import photos'],'image'],[['صوّر','Photo'],'camera'],[['موقع جديد','New site'],'pinplus'],[['تم مسح المربع','Square surveyed'],'check'],[['سجّل مساري','ابدأ تسجيل مساري','Record my track','Start recording'],'route'],[['أوقف','Stop'],'route'],[['تصدير Excel','Export Excel','Excel'],'sheet'],[['تصدير Word','Export Word','Word'],'word'],[['تصدير Shapefile','Shapefile'],'file'],[['دخول','Sign in'],'login'],[['استيراد صور','Import photos'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['إدراج','Add '],'upload'],[['حفظ','احفظ','Save'],'check'],[['تسجيل جديد','Register'],'plus']];
 function addBi(root){(root||document).querySelectorAll('.btn,.filebtn,.fc-btn').forEach(b=>{if(b.querySelector(':scope>svg'))return;const t=b.textContent.trim();const m=BIMAP.find(([ks])=>ks.some(k=>t.startsWith(k)));if(m)b.insertAdjacentHTML('afterbegin',bi(t.includes('درون')||/drone/i.test(t)?'drone':m[1]))})}
 {let biT=0;new MutationObserver(()=>{if(biT)return;biT=requestAnimationFrame(()=>{biT=0;addBi()})}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',()=>addBi())}
@@ -3314,9 +3332,9 @@ async function plSubmit(k){const v=id=>($(id)?$(id).value.trim():''),err=t=>{con
 }
 
 // ---- home screens ----
-function plTop(){const s=PS.session,u=plUser(s.tel)||{};const fn=String(u.name||'').split(/[ ،,]/)[0];return `<div class="pltop"><div class="plbrand"><b>تنقيب</b></div><div class="plhello"><span>${fn?L('مرحباً ','Hello ')+esc(fn):''}</span><button type="button" id="plOut">${L('خروج','Sign out')}</button></div></div>`}
+function plTop(){const s=PS.session,u=plUser(s.tel)||{};const fn=String(u.name||'').split(/[ ،,]/)[0];return `<div class="pltop"><div class="plbrand"><b>تنقيب</b><span class="beta" data-beta="1">نسخة تجريبية</span></div><div class="plhello"><span>${fn?L('مرحباً ','Hello ')+esc(fn):''}</span><button type="button" id="plOut">${L('خروج','Sign out')}</button></div></div>`}
 const plCardP=(p,meta,tag,attrs)=>`<button type="button" class="plpc ${p.type==='exc'?'exc':''} ${plClosed(p)?'closed':''}" ${attrs||''}><b>${esc(p.name)}</b><span class="tag">${tag||plType(p.type)}</span><span class="meta">${meta}</span></button>`;
-function renderHome(){const box=$('homeV');const s=PS.session,h=location.hash;if(!s)return;let body='';
+function renderHome(){setTimeout(updBack,0);const box=$('homeV');const s=PS.session,h=location.hash;if(!s)return;let body='';
   if(s.kind==='adm'){
     if(h==='#p-new'||h.startsWith('#p-edit-'))body=plProjForm(h.startsWith('#p-edit-')?plProj(h.slice(8)):null);
     else if(h.startsWith('#p-'))body=plProjView(plProj(h.slice(3)));
