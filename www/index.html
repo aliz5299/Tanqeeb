@@ -571,6 +571,13 @@ body[data-srvp="1"] .repsw{display:grid;grid-template-columns:1fr 1fr;gap:8px}bo
 .repv .mrow:has(#exWord){grid-template-columns:repeat(3,minmax(0,1fr))!important}.repv .mrow:has(#exWord) .btn{padding:0 6px;font-size:14px;min-width:0}
 #doc .tw{overflow-x:auto;max-width:100%}
 body[data-ptype="srv"] #tab-setup,body[data-ptype="srv"] a[href="#members"]{display:none!important}
+
+#feats{display:flex!important;flex-direction:column!important;overflow:visible!important;gap:6px}#feats>li{width:100%!important;max-width:none!important;flex:none!important}#feats>li>button{width:100%!important}#feats:not(.allf)>li:not(.cur){display:none}.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 10px 0}.frow .add-feat{margin:0!important;width:100%;min-height:46px;font-size:15px}.add-feat.sh{border-style:solid;border-color:#B8860B;background:#FFFAF0}
+.fhrow{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-basis:100%;flex-wrap:wrap}.fhrow h1{font-size:21px!important;margin:0}.fhrow .ctx{margin:0}.fhrow .ctx span{white-space:nowrap}
+.form-head .xbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex-basis:100%}.form-head .xbtns .btn{min-height:40px!important;font-size:13px;padding:0 4px;justify-content:center;gap:4px;white-space:nowrap}
+.row.r2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.hij{color:var(--ink-2);font-size:13px;white-space:nowrap;padding-top:2px;display:block}
+textarea.tnote{min-height:44px;height:44px}
+.photos{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.photos>.filebtn{width:100%;margin:0;min-height:44px;justify-content:center;background:#FFFAF0;border:1.5px solid #B8860B;border-radius:12px;flex-direction:row}
 .yesrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.redb{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;color:#fff!important}
 
 /* 0.9.5: قواعد الواجهة المعتمدة */
@@ -751,40 +758,30 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
   <nav class="panel" aria-label="ظواهر المربع">
     <h2 data-ic="layers">ظواهر المربع</h2>
     <ul class="feats" id="feats"></ul>
-    <button class="add-feat" id="addFeat" type="button" data-ic="layers">ظاهرة جديدة</button>
+    <div class="frow"><button class="add-feat sh" id="featsAll" type="button"></button><button class="add-feat" id="addFeat" type="button" data-ic="layers">ظاهرة جديدة</button></div>
     <label class="reuse"><input type="checkbox" id="reuse" checked> عبّئ الحيز والمنهجية من آخر ظاهرة</label>
   </nav>
 
   <section class="panel" aria-labelledby="ttl">
     <div class="form-head">
-      <h1 id="ttl">التقرير اليومي</h1>
-      <button type="button" class="btn ghost" id="featLbl" data-ic="print" style="min-height:44px">بطاقة الظاهرة</button>
-      <button type="button" class="btn ghost" data-board="1" data-ic="camera" style="min-height:44px">لوحة التصوير</button>
-      <button type="button" class="btn ghost" id="callPho2" data-ic="camera" style="min-height:44px">استدعاء المصوّر</button>
-      <p>الموقع والموسم والمربع والتاريخ الهجري تُكتب تلقائياً.</p>
+      <div class="fhrow"><h1 id="ttl">التقرير اليومي</h1><div class="ctx"><span>المربع <b class="ltr">E-10</b></span><b id="cx-site" hidden></b><b id="cx-season" hidden></b></div></div>
+      <div class="xbtns"><button type="button" class="btn ghost" id="featLbl" data-ic="print">بطاقة الظاهرة</button><button type="button" class="btn ghost" data-board="1" data-ic="camera">لوحة التصوير</button><button type="button" class="btn ghost" id="callPho2" data-ic="camera">استدعاء المصوّر</button></div>
       <p class="ronote" id="roNote" hidden></p>
-    <div class="ctx" style="flex-basis:100%">
-    <span>الموقع <b id="cx-site"></b></span>
-    <span>الموسم <b id="cx-season"></b></span>
-    <span>المربع <b class="ltr">E-10</b></span>
-    <span>الأحياز <b>3</b></span>
-  </div>
     </div>
 
     <div class="sec">
-      <div class="row">
-        <div class="fld"><label for="f-date">التاريخ الميلادي</label><input type="date" id="f-date" data-k="date"></div>
-        <div class="fld"><span class="lb">التاريخ الهجري</span><div class="auto" id="hijri"></div></div>
+      <div class="row r2">
+        <div class="fld"><label for="f-date">التاريخ الميلادي</label><input type="date" id="f-date" data-k="date"><small class="hij" id="hijri"></small></div>
         <div class="fld"><label for="f-space">الحيز</label>
           <select id="f-space" data-k="space"><option value="1">حيز 1، المربع كامل</option><option value="2">حيز 2، الجزء الغربي</option><option value="3">حيز 3، الجزء الشرقي</option></select></div>
-        <div class="fld"><label for="f-type">نوع الظاهرة</label><input type="text" id="f-type" data-k="type"></div>
       </div>
     </div>
 
     <div class="sec">
       <h3>طبيعة الظاهرة</h3>
       <div class="chips ch3" id="nature"></div>
-      <h3>منهجية التنقيب <small>يمكن اختيار أكثر من واحدة</small></h3>
+      <div class="fld"><label for="f-type">ملاحظات على الظاهرة</label><textarea id="f-type" data-k="type" rows="1" class="tnote"></textarea></div>
+      <h3>منهجية التنقيب</h3>
       <div class="chips ch3" id="method"></div>
     </div>
 
@@ -800,7 +797,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
 
     <div class="sec">
       <div class="fld"><label for="f-work">سير العمل</label><textarea id="f-work" data-k="work"></textarea><span class="vslot" data-id="f-work" data-kind="work"></span></div>
-      <div class="fld"><label for="f-desc">وصف الظاهرة</label><textarea id="f-desc" data-k="desc"></textarea><span class="vslot" data-id="f-desc" data-kind="desc"></span><small>يُكتب هنا مرة واحدة ويظهر في سجل الظواهر تلقائياً.</small></div>
+      <div class="fld"><label for="f-desc">وصف الظاهرة</label><textarea id="f-desc" data-k="desc"></textarea><span class="vslot" data-id="f-desc" data-kind="desc"></span></div>
       <div class="row">
         <div class="fld"><label for="f-loc">مكان الظاهرة</label><input type="text" id="f-loc" data-k="loc"></div>
         <div class="fld"><label for="f-adj">الظواهر المتاخمة</label><input type="text" id="f-adj" data-k="adj"></div>
@@ -808,20 +805,20 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
     </div>
 
     <div class="sec">
-      <h3>تسلسل الطبقات <small>المس رقم الظاهرة، والمخطط يُرسم من نفسه</small></h3>
+      <h3>تسلسل الطبقات</h3>
       <div class="fld"><span class="lb">الظاهرة العليا، فوق هذه الظاهرة</span><div class="chips" id="above"></div></div>
       <div class="fld"><span class="lb">الظاهرة السفلى، تحت هذه الظاهرة</span><div class="chips" id="below"></div></div>
       <p id="relWarn" class="err" role="alert" style="margin:0"></p>
-      <div class="fld"><span class="lb">نوع كل علاقة <span class="new">جديد</span></span><div id="relTypes" style="display:flex;flex-direction:column;gap:6px"></div></div>
+      <div class="fld"><span class="lb">نوع كل علاقة</span><div id="relTypes" style="display:flex;flex-direction:column;gap:6px"></div></div>
     </div>
 
     <div class="sec">
-      <h3>الأبعاد <small>أدنى وأقصى، بالمتر</small></h3>
+      <h3>الأبعاد (م)</h3>
       <div class="row" id="dims"></div>
     </div>
 
     <div class="sec">
-      <h3>التفسير <small>يبقى الأولي محفوظاً حتى لو تغيّر الرأي</small></h3>
+      <h3>التفسير</h3>
       <div class="row">
         <div class="fld"><label for="f-init">التفسير الأولي</label><select id="f-init" data-k="init"></select></div>
         <div class="fld"><label for="f-final">التفسير النهائي</label><select id="f-final" data-k="final"></select></div>
@@ -830,7 +827,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
     </div>
 
     <div class="sec">
-      <h3>ما خرج من الظاهرة <small>الرقم يُعطى تلقائياً ويرتبط بالظاهرة</small></h3>
+      <h3>ما خرج من الظاهرة</h3>
       <div class="finds">
         <div class="bin a"><h4 data-ic="jar">المعثورات الفردية</h4><ul id="list-a"></ul>
           <form data-bin="a"><input type="text" id="in-a" aria-label="نوع المعثورة ومادتها" placeholder="النوع والمادة"><button type="submit">إضافة</button></form></div>
@@ -842,7 +839,7 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
     </div>
 
     <div class="sec">
-      <h3>الصور <small>في هذا النموذج لا تُحفظ بعد إغلاق الصفحة</small></h3>
+      <h3>الصور</h3>
       <div class="photos" id="photos">
         <button type="button" class="filebtn" data-ic="camera" data-cam="report">تصوير</button><label class="filebtn" data-ic="layers">من الاستوديو<input type="file" id="photoIn" accept="image/*" multiple></label>
       </div>
@@ -855,7 +852,6 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
       <div class="matrix">
         <div id="matrix"></div>
         <div class="legend"><span><i></i>فوق وتحت</span><span><i class="w"></i>مستوى يحتاج مراجعة</span><span><i class="r"></i>تغيّر تفسيرها</span></div>
-        <p>العلاقات المعروضة تجريبية، عدّلها من خانة تسلسل الطبقات.</p>
       </div>
     </div>
     <div class="panel">
@@ -1370,9 +1366,10 @@ function hijri(iso){
     return new Intl.DateTimeFormat(L('ar-SA','en')+'-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'long',year:'numeric'}).format(d)}catch(e){return ''}
 }
 
+let featsAll=false;
 function renderRail(){
   const fl=new Set(flagged().flat());
-  $('feats').innerHTML=S.features.map(f=>`<li><button type="button" class="feat" data-no="${f.no}" aria-current="${f.no===S.sel}">
+  $('feats').classList.toggle('allf',!!featsAll);$('featsAll')&&($('featsAll').innerHTML=`<span>${featsAll?L('أخفِ الظواهر','Hide features'):L(`اعرض الظواهر (${S.features.length})`,`Show features (${S.features.length})`)}</span>`);$('feats').innerHTML=S.features.map(f=>`<li class="${f.no===S.sel?'cur':''}"><button type="button" class="feat" data-no="${f.no}" aria-current="${f.no===S.sel}">
     <span class="no">${f.no}</span><span class="nm">${esc(f.desc?f.desc.split(/[.،]/)[0]:'ظاهرة بلا وصف')}</span>
     <span class="mt"><span class="ltr">${esc(f.level||'بلا مستوى')}</span>${chg(f)?'<span class="tag rub">تغيّر التفسير</span>':''}${fl.has(f.no)?'<span class="tag flag">راجع المستوى</span>':''}${apTag(f)}</span></button></li>`).join('');
 }
@@ -1447,7 +1444,7 @@ function renderDerived(){
     return `<div class="alert"><b>${L('راجع القراءة.','Check the reading.')}</b> ${L(`ظاهرة ${b} مسجلة تحت ظاهرة ${a}، لكن مستواها`,`Feature ${b} is recorded below feature ${a}, but its level`)} <span class="ltr">${esc(B.level)}</span> ${L('أعلى من','is higher than')} <span class="ltr">${esc(A.level)}</span>.</div>`}).join('');
   $('reasonWrap').style.display=(f.init&&f.final&&f.init!==f.final)?'':'none';
   // تنبيهات المربع
-  const items=fl.map(([a,b])=>`<li class="alert"><b>${L('مستوى.','Level.')}</b> ${L(`ظاهرة ${b} تحت ظاهرة ${a} ومستواها أعلى منها.`,`Feature ${b} is below feature ${a} but sits higher.`)}</li>`);
+  const items=[];
   const cyc=cycles(),red=redundant();
   if(cyc.length)items.push(`<li class="alert"><b>${L('تناقض في التسلسل.','Sequence contradiction.')}</b> ${L('حلقة مغلقة بين','A closed loop between')} ${[...new Set(cyc.flatMap(e=>[e[0],e[1]]))].map(fx).join(L('، ',', '))}. ${L('احذف إحدى العلاقات.','Remove one of the relations.')}</li>`);
   red.forEach(e=>items.push(`<li>${L(`علاقة زائدة: ${fx(e[0])} فوق ${fx(e[1])} معروفة من ظواهر بينهما، ويمكن حذفها من المخطط.`,`Redundant link: ${fx(e[0])} above ${fx(e[1])} already follows from features between them, and can be removed.`)} <button type="button" class="qrb" data-rmedge="${S.edges.indexOf(e)}">${L('احذفها','Remove it')}</button></li>`));
@@ -1949,6 +1946,7 @@ function wireQR(){
 }
 function wire(){
   $('checks').addEventListener('click',e=>{const b=e.target.closest('[data-rmedge]');if(!b)return;S.edges.splice(+b.dataset.rmedge,1);renderRel();renderDerived();persist()});
+  $('featsAll').addEventListener('click',()=>{featsAll=!featsAll;renderRail()});
   $('feats').addEventListener('click',e=>{const b=e.target.closest('[data-no]');if(b){S.sel=+b.dataset.no;renderForm();persist()}});
   $('matrix').addEventListener('click',e=>{const g=e.target.closest('[data-node]');if(g){S.sel=+g.dataset.node;renderForm();persist()}});
   $('addFeat').addEventListener('click',()=>{const no=Math.max(...S.features.map(f=>f.no),cont()?+S.project.pf||0:0)+1;
