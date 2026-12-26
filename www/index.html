@@ -524,6 +524,19 @@ details.fold>summary{cursor:pointer;min-height:40px;display:flex;align-items:cen
 .pvstrip{display:flex;gap:6px;overflow-x:auto;padding:6px 14px}.pvstrip button{flex:none;width:52px;height:52px;border-radius:8px;overflow:hidden;padding:0;border:2px solid transparent;background:#333}.pvstrip button.on{border-color:#E8B54A}.pvstrip img{width:100%;height:100%;object-fit:cover}
 .pvdel{margin:8px 14px 14px;min-height:48px;justify-content:center}
 #svSheet{z-index:400}
+
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body:not([data-role="srv"]) .memonly{display:none}body[data-role="srv"] .memonly{display:inline}
+.fieldcard{position:relative}.fc-prog{position:absolute;top:10px;inset-inline-end:12px;background:rgba(242,196,109,.18);color:#F2C46D;border:1px solid rgba(242,196,109,.5);border-radius:999px;padding:2px 10px;font-size:12.5px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.fc-acts.fc2{grid-template-columns:1fr 92px}.fc2 .fc-cam{grid-column:auto!important;min-height:64px}.fc-btn.fc-sm{font-size:13px;min-height:56px;padding:4px}
+.sbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.sbtns>*{min-height:44px}.sbtns .btn{justify-content:center;width:100%}.sbtns details>summary{justify-content:center;min-height:44px}
+body[data-role="srv"] .sbtns{grid-template-columns:1fr}
+.ch2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.ch2 .btn{justify-content:center}
+.impbtn{position:relative;justify-content:center;display:flex;align-items:center;min-height:40px;font-size:14px}.impbtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.shhead{display:flex;justify-content:space-between;align-items:center}.pvx.dk{background:var(--field);color:var(--ink);border:1px solid var(--line)}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.slist li{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--field)}
+.slist .sopen{flex:1;display:flex;align-items:center;gap:10px;background:none;border:0;text-align:start;font:inherit;color:inherit;cursor:pointer;padding:0;min-height:44px}.slist .sopen b{font-family:'IBM Plex Sans Arabic',sans-serif;font-size:16px;color:var(--survey)}.slist .sopen span{display:flex;flex-direction:column}.slist small{font-size:12.5px;color:var(--ink-2)}
+details.lgd{margin-top:8px}details.lgd .legend{margin-top:6px}
 .yesrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.redb{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;color:#fff!important}
 
 /* 0.9.5: قواعد الواجهة المعتمدة */
@@ -891,11 +904,11 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
 
 <section class="srvv" aria-labelledby="sv-h">
   <div class="panel">
-    <div class="form-head"><h1 id="sv-h">المسح</h1><p>موقعك الآن من GPS الجوال، والمنطقة والمحافظة وأقرب اسم جغرافي من طبقات المملكة.</p></div>
+    <h1 id="sv-h" class="vh">المسح</h1><div id="gpsAlert"></div><div id="myStats"></div>
     <div id="fieldCard" class="fieldcard"></div>
     <div class="planmap" id="planMap" hidden></div>
-    <div class="sec"><h3>موقعك الآن <small>يتحدّث تلقائياً وأنت تتحرك</small></h3><div id="hereCard" class="here"></div></div>
-    <div class="sec"><h3>منطقة المسح <small>من ملف Google Earth أو QGIS</small></h3>
+    <div class="sec"><details class="fold"><summary>موقعك الآن</summary><div id="hereCard" class="here"></div></details></div>
+    <div class="sec"><h3><span class="suponly">منطقة المسح</span><span class="memonly">البلاغات</span></h3>
       <p id="planInfo" class="drnote suponly"></p>
       <div class="mrow" style="justify-content:flex-start"><label class="filebtn suponly" style="flex-direction:row">إدراج ملف KML أو KMZ<input type="file" id="planIn" accept=".kml,.kmz,.geojson,.json"></label><label class="filebtn suponly" style="flex-direction:row">إدراج ملف البلاغات<input type="file" id="blgIn" accept=".kml,.kmz,.geojson,.json,.csv"></label><label class="filebtn suponly" style="flex-direction:row">إدراج المسوحات السابقة<input type="file" id="oldIn" accept=".kml,.kmz,.geojson,.json,.csv,.zip,.xlsx"></label><button class="btn ghost suponly" type="button" id="planOut" data-ic="share">تصدير إلى Google Earth</button></div>
       <div id="oldUI" class="suponly"></div><div id="trkUI" class="gridui suponly"></div>
@@ -906,10 +919,13 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
         <div class="plancols"><ul class="planlist" id="planList"></ul><div class="plansel" id="planSel" hidden></div></div>
       </div></div>
     <div class="sec"><h3>المواقع المسجلة <small id="siteCount"></small></h3>
-      <div class="mrow" style="justify-content:flex-start"><button class="btn" type="button" id="siteNew" style="background:var(--survey);border-color:var(--survey)">موقع جديد</button><button class="btn ghost suponly" type="button" id="siteXls" data-ic="layers">تصدير Excel</button><button class="btn ghost suponly" type="button" id="siteShp" data-ic="map">تصدير Shapefile</button></div>
+      <button class="btn" type="button" id="siteNew" hidden>موقع جديد</button>
+      <div class="sbtns"><button class="btn ghost" type="button" id="siteShow"></button><details class="fold suponly"><summary>تصدير المواقع</summary><div class="ch2"><button class="btn ghost" type="button" id="siteXls" data-ic="layers">Excel</button><button class="btn ghost" type="button" id="siteShp" data-ic="map">Shapefile</button></div></details></div>
+      <label class="btn ghost impbtn">استيراد صور الكاميرا والدرون<input type="file" id="fcExt" accept="image/*" multiple></label>
       <p id="siteMsg" role="status" class="drnote" style="font-weight:500;color:var(--ink)"></p>
+      <div id="extBox" class="extbox" hidden></div>
       <div id="siteForm" class="siteform" hidden></div>
-      <ul class="sitelist" id="siteList"></ul></div>
+      <ul class="sitelist" id="siteList" hidden></ul></div>
   </div>
 </section>
 
@@ -2421,7 +2437,7 @@ function startHere(){if(geoWatch!=null||!navigator.geolocation){if(!navigator.ge
 function stopHere(){if(geoWatch!=null){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}}
 
 // ===== survey plan: import the survey area and known points (KML, KMZ, GeoJSON), visit them in the field =====
-const PST={new:['لم تُزر','Not visited'],ok:['موقع أثري مؤكد','Confirmed site'],no:['ليس موقعاً أثرياً','Not a site'],again:['تحتاج زيارة ثانية','Needs another visit']};
+const PST={new:['لم يُزر بعد','Not visited yet'],ok:['موقع أثري مؤكد','Confirmed site'],no:['ليس موقعاً أثرياً','Not a site'],again:['تحتاج زيارة ثانية','Needs another visit']};
 const PCOL={new:'#8A7A66',ok:'#1F6B3A',no:'#B42318',again:'#C68B2C'};
 let srvSel=null;
 async function unzipKml(buf){const u=new Uint8Array(buf),dv=new DataView(buf);let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}if(e<0)throw new Error('zip');
@@ -2450,9 +2466,9 @@ function renderPlan(){renderTrackUI();renderField();const P=S.survey||{areas:[],
   svg+=((S.survey&&S.survey.photos)||[]).filter(q=>q.lon!=null).map(q=>`<circle cx="${X(q.lon).toFixed(1)}" cy="${Y(q.lat).toFixed(1)}" r="3.5" fill="#fff" stroke="#2A2018" stroke-width="1.5"/>`).join('');
   svg+=((S.survey&&S.survey.sites)||[]).map(x=>pinSVG(X(x.lon),Y(x.lat),x.no)).join('');
   if(me)svg+=`<circle cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="16" fill="rgba(43,122,155,.18)"/><circle cx="${X(me.lon).toFixed(1)}" cy="${Y(me.lat).toFixed(1)}" r="7" fill="#2B7A9B" stroke="#fff" stroke-width="3"/>`;
-  $('planMap').innerHTML=(P.grid?`<p class="plprog">${L(`انتهى مسح ${Object.keys(P.grid.done).length} من ${P.grid.cells.length} مربعاً`,`${Object.keys(P.grid.done).length} of ${P.grid.cells.length} squares surveyed`)}</p>`:'')+'<div class="mapwrap">'+svg+'</svg>'+mapCtl()+'</div>'+baseNote()+`<div class="legend">${Object.keys(PST).map(s=>`<span><i style="width:12px;height:12px;border:0;border-radius:50%;background:${PCOL[s]}"></i>${L(...PST[s])}</span>`).join('')}<span><i style="width:12px;height:12px;border:0;border-radius:50%;background:#2B7A9B"></i>${L('أنت','You')}</span><span><i style="width:10px;height:10px;border:0;transform:rotate(45deg);background:#8A7A66"></i>${L('بلاغ','Report')}</span><span><i style="width:14px;height:3px;border:0;background:#2B7A9B"></i>${L('مسار المسح','Survey track')}</span><span><i style="width:11px;height:11px;border:0;background:#6B4423"></i>${L('موقع مسجل','Recorded site')}</span><span><i style="width:8px;height:8px;border:1.5px solid #2A2018;border-radius:50%;background:#fff"></i>${L('صورة','Photo')}</span>${P.grid?`<span><i style="width:12px;height:12px;border:0;background:rgba(46,160,67,.8)"></i>${L('مربع انتهى مسحه','Square surveyed')}</span><span><i style="width:12px;height:12px;border:0;background:rgba(43,122,155,.25)"></i>${L('مُشي فيه','Walked')}</span>`:''}</div>`;
+  $('planMap').innerHTML='<div class="mapwrap">'+svg+'</svg>'+mapCtl()+'</div>'+baseNote()+`<div class="legend">${Object.keys(PST).map(s=>`<span><i style="width:12px;height:12px;border:0;border-radius:50%;background:${PCOL[s]}"></i>${L(...PST[s])}</span>`).join('')}<span><i style="width:12px;height:12px;border:0;border-radius:50%;background:#2B7A9B"></i>${L('أنت','You')}</span><span><i style="width:10px;height:10px;border:0;transform:rotate(45deg);background:#8A7A66"></i>${L('بلاغ','Report')}</span><span><i style="width:14px;height:3px;border:0;background:#2B7A9B"></i>${L('مسار المسح','Survey track')}</span><span><i style="width:11px;height:11px;border:0;background:#6B4423"></i>${L('موقع مسجل','Recorded site')}</span><span><i style="width:8px;height:8px;border:1.5px solid #2A2018;border-radius:50%;background:#fff"></i>${L('صورة','Photo')}</span>${P.grid?`<span><i style="width:12px;height:12px;border:0;background:rgba(46,160,67,.8)"></i>${L('مربع انتهى مسحه','Square surveyed')}</span><span><i style="width:12px;height:12px;border:0;background:rgba(43,122,155,.25)"></i>${L('مُشي فيه','Walked')}</span>`:''}</div>`;
   const list=P.pts.map(p=>({p,d:me?distM(me.lon,me.lat,p.lon,p.lat):null,b:me?bearing(me.lon,me.lat,p.lon,p.lat):null})).sort((a,b)=>(a.d??1e12)-(b.d??1e12));
-  const cnt=s=>P.pts.filter(p=>p.st===s).length;$('planCount').textContent=L(`زيرت ${P.pts.length-cnt('new')} من ${P.pts.length}: مؤكد ${cnt('ok')}، ليس أثرياً ${cnt('no')}، زيارة ثانية ${cnt('again')}`,`Visited ${P.pts.length-cnt('new')} of ${P.pts.length}: confirmed ${cnt('ok')}, not a site ${cnt('no')}, revisit ${cnt('again')}`);
+  const cnt=s=>P.pts.filter(p=>p.st===s).length;$('planCount').textContent=L(`تمت زيارة ${P.pts.length-cnt('new')} من ${P.pts.length} ${P.pts.length>2&&P.pts.length<11?'بلاغات':'بلاغاً'}: مؤكد ${cnt('ok')}، ليس أثرياً ${cnt('no')}، زيارة ثانية ${cnt('again')}`,`Visited ${P.pts.length-cnt('new')} of ${P.pts.length}: confirmed ${cnt('ok')}, not a site ${cnt('no')}, revisit ${cnt('again')}`);
   $('planList').innerHTML=list.map(({p,d,b})=>`<li class="${p.id===srvSel?'on':''}"><button type="button" data-pp="${p.id}"><i style="background:${PCOL[p.st]}"></i><b>${esc(p.name)}</b><span>${d!=null?L(`${kmL(d)} ${dirL(b)}`,`${kmL(d)} ${dirL(b)}`):''}</span><small>${p.blg?`<em class="blgtag">${L('بلاغ','Report')}</em> `:''}${L(...PST[p.st])}</small></button></li>`).join('');
   const s=P.pts.find(p=>p.id===srvSel);$('planSel').hidden=!s;if(s){const d=me&&distM(me.lon,me.lat,s.lon,s.lat);
     $('planSel').innerHTML=`<h4>${esc(s.name)}</h4>${s.blg?`<p class="drnote"><em class="blgtag">${L('بلاغ من منصة هيئة التراث، يحتاج تحققاً','Citizen report, needs verifying')}</em>${s.note0?'<br>'+esc(s.note0):''}</p>`:''}<p class="drnote ltr" style="text-align:start">${s.lat.toFixed(6)}, ${s.lon.toFixed(6)}</p>${d!=null?`<p class="go">${L(`على بعد ${kmL(d)} باتجاه ${dirL(bearing(me.lon,me.lat,s.lon,s.lat))}`,`${kmL(d)} to the ${dirL(bearing(me.lon,me.lat,s.lon,s.lat))}`)}</p>`:''}<div class="chips">${Object.keys(PST).map(k=>`<label class="chip"><input type="radio" name="pst" value="${k}" ${s.st===k?'checked':''}><span>${L(...PST[k])}</span></label>`).join('')}</div><div class="fld"><label for="pnote">ملاحظة الزيارة</label><input type="text" id="pnote" value="${esc(s.note||'')}"></div>${s.vis?`<p class="drnote">${L('آخر زيارة: ','Last visit: ')+esc(s.vby||'')+L('، ',', ')+fmtTime(s.vis)}</p>`:''}`}}
@@ -2523,6 +2539,7 @@ const SDMG=['تساقط الأمطار','تكدس الرمال','الرطوبة'
 let siteEd=null,siteWarn=null;
 const sites=()=>(S.survey=S.survey||{areas:[],pts:[]},S.survey.sites=S.survey.sites||[]);
 const siteNo=n=>String(n).padStart(3,'0');
+function nextSiteNo(){const U=new Set(sites().map(x=>x.no));let n=1;while(U.has(n))n++;return n}
 function localXY(o){const k=Math.cos(o[1]*Math.PI/180);return ([x,y])=>[(x-o[0])*111320*k,(y-o[1])*110574]}
 function polyArea(ring){if(!ring||ring.length<3)return 0;const f=localXY(ring[0]),P=ring.map(f);let a=0;for(let i=0;i<P.length;i++){const [x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length];a+=x1*y2-x2*y1}return Math.abs(a)/2}
 function segD(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy;let t=l?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/l:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy)}
@@ -2534,11 +2551,17 @@ function geoDist(A,B){const o=A.ring?A.ring[0]:A.pt,f=localXY(o),pa=A.ring?A.rin
 function nearSites(s){const g=geomOf(s);return sites().filter(o=>o.id!==s.id&&o.cls!=='معلم').map(o=>({o,d:geoDist(g,geomOf(o))})).filter(x=>x.d<30).sort((a,b)=>a.d-b.d)}
 async function siteFromHere(){const me=geoLast;if(!me)return null;const info=await whereAmI(me.lon,me.lat).catch(()=>null),n0=info&&info.near[0];
   let base=n0?n0.name:L('موقع','Site'),used=sites().filter(s=>s.name===base||s.name.startsWith(base+' ')).length,name=used?base+' '+(used+1):base;
-  S.survey.seq=(S.survey.seq||0)+1;return {id:'s'+Date.now().toString(36),no:S.survey.seq,name,alt:'',guide:'',prev:'',cls:'موقع',parent:'',lon:+me.lon.toFixed(7),lat:+me.lat.toFixed(7),elev:me.alt!=null?Math.round(me.alt):'',acc:Math.round(me.acc),
+  const no=nextSiteNo();S.survey.seq=Math.max(S.survey.seq||0,no);return {id:'s'+Date.now().toString(36),no,name,alt:'',guide:'',prev:'',cls:'موقع',parent:'',lon:+me.lon.toFixed(7),lat:+me.lat.toFixed(7),elev:me.alt!=null?Math.round(me.alt):'',acc:Math.round(me.acc),
     region:info&&info.region||'',gov:info&&info.gov||'',near:n0?n0.name:'',nearM:n0?Math.round(n0.d):'',cell:cellAt(me.lon,me.lat)||'',kind:['أثري'],natC:'',nat:[],per:[],cond:'',topo:[],finds:[],dmg:[],desc:'',note:'',bnd:[],ph:[],date:todayL(),by:S.uname||'',at:Date.now()}}
 const NONE='لا شيء';
 const chipsN=(name,list,sel)=>`<label class="chip full"><input type="checkbox" name="${name}" data-none="1" value="${NONE}" ${sel.includes(NONE)?'checked':''}><span>${L(NONE,'None')}</span></label>`+chipsM(name,list,sel.filter(x=>x!==NONE),true).replace(/<input /g,sel.includes(NONE)?'<input disabled ':'<input ');
 const chipsM=(name,list,sel,multi)=>list.map((v,i)=>`<label class="chip"><input type="${multi?'checkbox':'radio'}" name="${name}" id="${name}-${i}" value="${esc(v)}" ${(multi?sel.includes(v):sel===v)?'checked':''}><span>${esc(L(v,DICT[v]||v))}</span></label>`).join('');
+function sitesSheet(){const L0=sites().slice().sort((a,b)=>a.no-b.no),sup=S.role!=='srv';
+  sheet(`<div class="shhead"><h3>${L(`المواقع المسجلة (${L0.length})`,`Recorded sites (${L0.length})`)}</h3><button type="button" class="pvx dk" id="shX" aria-label="${L('إغلاق','Close')}">✕</button></div>${L0.length?`<ul class="slist">${L0.map(s=>`<li><button type="button" class="sopen" data-sed2="${s.id}"><b class="ltr">${siteNo(s.no)}</b><span>${esc(s.name)}${s.cls==='معلم'?L(` (معلم في ${siteNo(s.parent)})`,` (feature of ${siteNo(s.parent)})`):''}<small>${esc([s.cell,sup&&s.by?L('سجّله ','by ')+s.by:''].filter(Boolean).join(' · '))}</small></span>${upBadge(s)}</button><button type="button" class="xdel" data-sdel="${s.id}">${L('حذف','Delete')}</button></li>`).join('')}</ul>`:`<p class="drnote">${L('لا مواقع مسجلة بعد.','No sites recorded yet.')}</p>`}`);$('svSheet').dataset.k='sites'}
+document.addEventListener('click',e=>{const t=e.target.closest('#siteShow,#shX,[data-sed2],[data-sdel]');if(!t)return;
+  if(t.id==='siteShow'){sitesSheet();return}if(t.id==='shX'){closeSheet();return}
+  if(t.dataset.sed2){closeSheet();siteEd=JSON.parse(JSON.stringify(sites().find(s=>s.id===t.dataset.sed2)));renderSiteForm();$('siteForm').scrollIntoView({block:'start'});return}
+  if(t.dataset.sdel){const s=sites().find(x=>x.id===t.dataset.sdel);if(!s)return;askYes(L(`حذف الموقع ${siteNo(s.no)} (${esc(s.name)})؟`,`Delete site ${siteNo(s.no)} (${esc(s.name)})?`),L('حذف الموقع','Delete the site'),()=>{const L0=sites(),i=L0.indexOf(s);if(i>=0)L0.splice(i,1);S.survey.delSites=S.survey.delSites||[];S.survey.delSites.push({id:s.id,at:Date.now()});logA(`حذف الموقع ${siteNo(s.no)} (${s.name})`,`Deleted site ${siteNo(s.no)} (${s.name})`);persist();renderSites();renderPlan();sitesSheet();flashMsg(L(`حُذف الموقع ${siteNo(s.no)}.`,`Site ${siteNo(s.no)} deleted.`))})}});
 function bndCard(s,area){const n=s.bnd.length;if(!n)return `<p class="drnote">${L('امشِ حول الموقع، واضغط عند كل ركن.','Walk around the site and press at each corner.')}</p>`;
   const f=localXY(s.bnd[0]),P=s.bnd.map(f),xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),k=Math.max(x1-x0,y1-y0,1),sc=p=>[14+(p[0]-x0)/k*92,106-(p[1]-y0)/k*92];
   const Q=P.map(sc),path=Q.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
@@ -2575,7 +2598,7 @@ function renderSiteForm(){const box=$('siteForm'),s=siteEd;box.hidden=!s;if(!s)r
   <div id="sfWarn"></div>
   <div class="mrow" style="justify-content:center"><button class="btn sfsave" type="button" id="sfSave">${L('حفظ الموقع','Save the site')}</button></div>`;
   fillSitePhotos();fillEncThumbs();renderVoice()}
-function renderSites(){const L0=sites();$('siteCount').textContent=L0.length?L(`${L0.length} مواقع ومعالم مسجلة`,`${L0.length} sites and features recorded`):L('لا مواقع مسجلة بعد.','No sites recorded yet.');
+function renderSites(){const L0=sites();$('siteCount').textContent='';const sb=$('siteShow');if(sb){sb.textContent=L(`اعرض المواقع (${L0.length})`,`Show sites (${L0.length})`);sb.disabled=false}if($('svSheet')&&$('svSheet').dataset.k==='sites')sitesSheet();
   $('siteList').innerHTML=L0.slice().sort((a,b)=>b.no-a.no).map(s=>`<li><button type="button" data-sed="${s.id}"><b class="ltr">${siteNo(s.no)}</b><span>${esc(s.name)}${s.cls==='معلم'?L(` (معلم في ${siteNo(s.parent)})`,` (feature of ${siteNo(s.parent)})`):''}</span><small>${esc([s.cell,s.gov,s.cond].filter(Boolean).join(L('، ',', ')))}</small>${upBadge(s)}</button></li>`).join('');renderSiteForm()}
 function collectSite(){const s=siteEd;const ck=n=>[...document.querySelectorAll(`[name="${n}"]:checked`)].map(x=>x.value);s.insc=ck('sf-insc');s.kind=ck('sf-kind');s.nat=ck('sf-nat');s.per=ck('sf-per');s.topo=ck('sf-topo');s.finds=ck('sf-finds');s.dmg=ck('sf-dmg');s.cond=ck('sf-cond')[0]||'';s.cls=ck('sf-cls')[0]||s.cls;document.querySelectorAll('[data-sf]').forEach(el=>{s[el.dataset.sf]=el.value})}
 function saveSite(force,over){const s=siteEd;collectSite();if(over)Object.assign(s,over);if(!s.name.trim()){$('sfWarn').innerHTML=`<p class="err">${L('اكتب اسم الموقع.','Enter the site name.')}</p>`;return}
@@ -2624,7 +2647,7 @@ function wireSites(){
     const af=t.closest('[data-asfeat]');if(af){saveSite(true,{cls:'معلم',parent:af.dataset.asfeat});return}
     if(t.id==='sfAddPt'){if(!geoLast)return;collectSite();siteEd.bnd.push([+geoLast.lon.toFixed(7),+geoLast.lat.toFixed(7)]);renderSiteForm();return}
     const bd=t.closest('[data-bdel]');if(bd){const i=+bd.dataset.bdel;askYes(L(`حذف النقطة ${i+1}؟`,`Delete point ${i+1}?`),L('حذف','Delete'),()=>{collectSite();siteEd.bnd.splice(i,1);renderSiteForm()});return}
-    if(t.id==='sfRefix'){if(!geoLast)return;collectSite();const n=await siteFromHere();S.survey.seq--;Object.assign(siteEd,{lon:n.lon,lat:n.lat,elev:n.elev,acc:n.acc,region:n.region,gov:n.gov,near:n.near,nearM:n.nearM,cell:n.cell});renderSiteForm()}});
+    if(t.id==='sfRefix'){if(!geoLast)return;collectSite();const n=await siteFromHere();Object.assign(siteEd,{lon:n.lon,lat:n.lat,elev:n.elev,acc:n.acc,region:n.region,gov:n.gov,near:n.near,nearM:n.nearM,cell:n.cell});renderSiteForm()}});
   $('siteForm').addEventListener('change',async e=>{if(e.target.id!=='sfPhIn'||!siteEd)return;const f=e.target.files[0];e.target.value='';if(!f)return;collectSite();await takeSvPhoto(f);renderSiteForm()});
   $('siteXls').addEventListener('click',()=>{const R=siteRows();if(!R.length){$('siteMsg').textContent=L('لا مواقع للتصدير.','No sites to export.');return}const keys=Object.keys(SHEAD),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
     const csv='\uFEFF'+[keys.map(k=>q(L(SHEAD[k],k))).join(','),...R.map(r=>keys.map(k=>q(r[k])).join(','))].join('\r\n');shareBytes(new TextEncoder().encode(csv),'tanqib-sites.csv','text/csv');logA('صدّر المواقع إلى Excel','Exported the sites to Excel')});
@@ -2655,7 +2678,8 @@ function applyZoom(){const box=$('planMap'),sv=box&&box.querySelector('.mapwrap>
 function clampZ(){const z=mapZ;z.x=Math.max(0,Math.min(z.W-z.w,z.x));z.y=Math.max(0,Math.min(z.H-z.h,z.y))}
 function zoomBy(f,cx,cy){const z=mapZ;if(!z)return;const nw=Math.max(z.W/16,Math.min(z.W,z.w/f)),r=nw/z.w;cx=cx==null?z.x+z.w/2:cx;cy=cy==null?z.y+z.h/2:cy;z.x=cx-(cx-z.x)*r;z.y=cy-(cy-z.y)*r;z.w=nw;z.h=z.H*nw/z.W;clampZ();applyZoom()}
 function svgPt(sv,cx,cy){const r=sv.getBoundingClientRect(),z=mapZ;return [z.x+(cx-r.left)/r.width*z.w,z.y+(cy-r.top)/r.height*z.h]}
-function postPlan(){try{renderOldUI();const lg=$('planMap').querySelector('.legend');if(lg&&(oldPts().length||oldFiles().length))lg.insertAdjacentHTML('afterbegin',`<span><i style="width:11px;height:11px;border:0;background:${OLDC};transform:rotate(45deg)"></i>${L('موقع من مسح سابق','Previous survey site')}</span><span><i style="width:14px;height:10px;border:2px dashed ${OLDC};background:none"></i>${L('منطقة مسح سابق','Previous survey area')}</span>`)}catch(e){}const sv=$('planMap')&&$('planMap').querySelector('.mapwrap>svg');if(!sv)return;const vb=sv.viewBox.baseVal;sv.dataset.w=vb.width;sv.dataset.h=vb.height;applyZoom()}
+let lgOpen=false;
+function postPlan(){try{renderOldUI();const lg=$('planMap').querySelector('.legend');if(lg&&(oldPts().length||oldFiles().length))lg.insertAdjacentHTML('afterbegin',`<span><i style="width:11px;height:11px;border:0;background:${OLDC};transform:rotate(45deg)"></i>${L('موقع من مسح سابق','Previous survey site')}</span><span><i style="width:14px;height:10px;border:2px dashed ${OLDC};background:none"></i>${L('منطقة مسح سابق','Previous survey area')}</span>`);if(lg&&!lg.closest('details')){const d=document.createElement('details');d.className='fold lgd';d.open=!!lgOpen;d.innerHTML=`<summary>${L('دليل الألوان','Map key')}</summary>`;lg.before(d);d.appendChild(lg);const gf=$('gridUI')&&$('gridUI').querySelector('.gfilt');if(gf)d.appendChild(gf);d.addEventListener('toggle',()=>{lgOpen=d.open})}}catch(e){}const sv=$('planMap')&&$('planMap').querySelector('.mapwrap>svg');if(!sv)return;const vb=sv.viewBox.baseVal;sv.dataset.w=vb.width;sv.dataset.h=vb.height;applyZoom()}
 function wireZoom(){const box=$('planMap');if(!box||box.dataset.zw)return;box.dataset.zw=1;const svOf=()=>box.querySelector('.mapwrap>svg');
   box.addEventListener('pointerdown',e=>{const sv=svOf();if(!sv||!sv.contains(e.target)||!mapZ)return;mapPtr.set(e.pointerId,[e.clientX,e.clientY]);
     if(mapPtr.size===1)mapDrag={x:e.clientX,y:e.clientY,moved:false,z:{...mapZ}};
@@ -2872,7 +2896,7 @@ const DEMO_MODE=true,DEMO_TEL={mem:'0500000003',sup:'0500000002',adm:'0500000001
 {const _rl=renderLogin;renderLogin=function(){const r=_rl.apply(this,arguments);try{const m=plMode,t=$('pl-tel');if(DEMO_MODE&&DEMO_TEL[m]&&t&&$('pl-pw')&&!t.value&&!t.dataset.demo){t.value=DEMO_TEL[m];t.dataset.demo=1;t.closest('.fld').insertAdjacentHTML('beforeend',`<p class="demohint">${L('رقم الحساب التجريبي. اكتب كلمة المرور فقط.','Demo account number. Just type the password.')}</p>`)}}catch(e){}return r}}
 // field card order: square, then the grid map, then the actions
 {const _rf=renderField;renderField=function(){const r=_rf.apply(this,arguments);try{const b=$('fieldCard'),pm=$('planMap');if(!b||!pm)return r;let fa=$('fieldActs');if(!fa){pm.insertAdjacentHTML('afterend','<div id="fieldActs" class="fieldcard fieldacts"></div>');fa=$('fieldActs')}
-  fa.innerHTML='';[...b.children].filter(n=>!n.classList.contains('fc-top')&&!n.classList.contains('nearb')).forEach(n=>fa.appendChild(n));fa.hidden=!fa.children.length}catch(e){}return r}}
+  fa.innerHTML='';[...b.children].filter(n=>!n.classList.contains('fc-top')&&!n.classList.contains('nearb')&&!n.classList.contains('fc-prog')).forEach(n=>fa.appendChild(n));fa.hidden=!fa.children.length}catch(e){}return r}}
 // ===== AI final survey report, in the style of Atlal =====
 const ATLAL_SYS=`أنت باحث آثاري سعودي تكتب مسودة التقرير الختامي لموسم مسح أثري، على نهج تقارير حولية أطلال (حولية الآثار العربية السعودية).
 اكتب بالعربية الفصحى العلمية، بصيغة الغائب، وبالأقسام والترتيب التالي، كل قسم يبدأ بسطر عنوان يبدأ بـ "## ":
@@ -2929,15 +2953,12 @@ const svPhotos=()=>(S.survey=S.survey||{areas:[],pts:[]},S.survey.photos=S.surve
 const pad2=n=>String(n).padStart(2,'0');
 function photoName(cell,at,k){const d=new Date(at);return `SRV-${cell||'X'}-${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}-${pad2(d.getHours())}${pad2(d.getMinutes())}-${pad2(k)}`}
 function renderField(){const b=$('fieldCard');if(!b)return;const me=geoLast,g=S.survey&&S.survey.grid,cur=me&&cellAt(me.lon,me.lat),n=cur?(cellCounts()[cur]||0):0,T=(S.survey&&S.survey.tracks)||[],rec=T.find(t=>t.id===trkOn),P=svPhotos().filter(p=>cur?p.cell===cur:me&&distM(me.lon,me.lat,p.lon,p.lat)<250).slice(-12).reverse();
-  b.innerHTML=`<div class="fc-top">${cur?`<span class="fc-lbl">${L('أنت في المربع','You are in square')}</span><b class="fc-cell ltr">${cur}</b><span class="fc-sub">${n?L(n===1?'فيه موقع واحد':n===2?'فيه موقعان':`فيه ${n} مواقع`,`${n} sites`):L('لا مواقع مسجلة فيه بعد','No sites recorded yet')}${g&&g.done[cur]?' · '+L('مُسح','Surveyed'):''}</span>`:`<span class="fc-lbl">${!me?L('يُحدد موقعك…','Finding your position…'):g?L('أنت خارج شبكة المسح','You are outside the survey grid'):L('لم يضع المشرف شبكة المسح بعد','The supervisor has not set the survey grid yet')}</span>`}</div>
+  const gD=g?Object.keys(g.done).length:0;b.innerHTML=`${g?`<span class="fc-prog">${L(`مُسح ${gD} من ${g.cells.length}`,`${gD} of ${g.cells.length} surveyed`)}</span>`:''}<div class="fc-top">${cur?`<span class="fc-lbl">${L('أنت في المربع','You are in square')}</span><b class="fc-cell ltr">${cur}</b><span class="fc-sub">${n?L(n===1?'فيه موقع واحد':n===2?'فيه موقعان':`فيه ${n} مواقع`,`${n} sites`):L('لا مواقع مسجلة فيه بعد','No sites recorded yet')}${g&&g.done[cur]?' · '+L('مُسح','Surveyed'):''}</span>`:`<span class="fc-lbl">${!me?L('يُحدد موقعك…','Finding your position…'):g?L('أنت خارج شبكة المسح','You are outside the survey grid'):L('لم يضع المشرف شبكة المسح بعد','The supervisor has not set the survey grid yet')}</span>`}</div>
   ${nearBanner()}${oldBanner()}
-  <div class="fc-acts"><button type="button" class="fc-btn fc-cam" id="fcSite">${L('موقع جديد','New site')}</button>
-   <label class="fc-btn">${L('صور من كاميرا خارجية','Photos from a camera')}<input type="file" id="fcExt" accept="image/*" multiple style="position:absolute;inset:0;opacity:0"></label>
-   ${cur&&g&&!g.done[cur]?`<button type="button" class="fc-btn" data-gdone="${cur}">${L('تم مسح المربع','Square surveyed')}</button>`:''}
-   <button type="button" class="fc-btn ${rec?'fc-rec':''}" id="${rec?'trkStop':'trkStart'}">${rec?L('أوقف المسار','Stop track'):L('سجّل مساري','Record track')}</button></div>
+  <div class="fc-acts fc2"><button type="button" class="fc-btn fc-cam" id="fcSite">${L('موقع جديد','New site')}</button><button type="button" class="fc-btn fc-sm ${rec?'fc-rec':''}" id="${rec?'trkStop':'trkStart'}">${rec?L('أوقف المسار','Stop track'):L('سجّل مساري','Record track')}</button></div>
   ${rec?`<p class="fc-note">${L(`يسجل مسارك: ${kmL(trackLen(rec))}`,`Recording: ${kmL(trackLen(rec))}`)}</p>`:''}
   <p class="fc-sync">${pendingCount()?L(`محفوظ على جهازك وبانتظار الرفع: ${pendingCount()}`,`Saved on your device, waiting to upload: ${pendingCount()}`):L('لا شيء بانتظار الرفع','Nothing waiting to upload')}</p>
-  <p id="fcMsg" role="status" class="fc-note"></p><div id="extBox" class="extbox" hidden></div>
+  <p id="fcMsg" role="status" class="fc-note"></p>
   ${P.length?`<div class="fc-ph"><span>${cur?L(`صور هذا المربع (${svPhotos().filter(p=>p.cell===cur).length})`,`Photos in this square (${svPhotos().filter(p=>p.cell===cur).length})`):L('صور قريبة منك','Photos near you')}</span><div class="thumbs" id="fcThumbs"></div></div>`:''}`;
   renderExt();if(P.length)(async()=>{for(const p of P){const d=await idbGet(p.id);const t=$('fcThumbs');if(d&&t)t.insertAdjacentHTML('beforeend',`<button type="button" class="thumb" data-cph="${p.id}" title="${esc(p.name)}"><img src="${d}" alt="${esc(p.name)}"></button>`)}})()}
 async function takeSvPhoto(f,o){o=o||{};const me=o.src?null:geoLast,at=o.at||Date.now(),lon=o.src?o.lon:me?me.lon:null,lat=o.src?o.lat:me?me.lat:null,cell=o.src?(o.cell||''):me?cellAt(me.lon,me.lat)||'':'',d=await finPhoto(f,2000);if(!d)return null;const k=svPhotos().filter(p=>p.cell===cell&&new Date(p.at).toDateString()===new Date(at).toDateString()).length+1,id='svp-'+at.toString(36)+Math.random().toString(36).slice(2,5);
