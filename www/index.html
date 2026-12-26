@@ -578,6 +578,11 @@ body[data-ptype="srv"] #tab-setup,body[data-ptype="srv"] a[href="#members"]{disp
 .row.r2{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.hij{color:var(--ink-2);font-size:13px;white-space:nowrap;padding-top:2px;display:block}
 textarea.tnote{min-height:44px;height:44px}
 .photos{display:grid!important;grid-template-columns:1fr 1fr;gap:8px}.photos>.filebtn{width:100%;margin:0;min-height:44px;justify-content:center;background:#FFFAF0;border:1.5px solid #B8860B;border-radius:12px;flex-direction:row}
+
+.cntsum{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--field);font:inherit;text-align:start;cursor:pointer;color:inherit}.cntsum span{flex:1;display:flex;flex-direction:column}.cntsum small{color:var(--ink-2);font-size:13px}.cntsum i{font-style:normal}
+.cntrows{margin-top:6px}.fnd{display:flex;align-items:center;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--line)}.fnd .st{display:flex;align-items:center;gap:8px;direction:ltr}.fnd .st button{width:38px;height:38px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);font-size:20px;cursor:pointer}.fnd .st b{min-width:32px;text-align:center;font-size:17px;font-family:'IBM Plex Sans Arabic',sans-serif}
+.cntadd{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}.cntadd input{min-height:42px}
+html body .btn.redb.redb,html body .btn.sfclose.sfclose,html body #gpsOn.btn{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;box-shadow:none!important;color:#fff!important}
 .yesrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.btn.redb{background:#B23A2E!important;background-image:none!important;border-color:#B23A2E!important;color:#fff!important}
 
 /* 0.9.5: قواعد الواجهة المعتمدة */
@@ -596,7 +601,7 @@ textarea.tnote{min-height:44px;height:44px}
 .ch3 .chip span{border-radius:10px!important;justify-content:center;text-align:center;min-height:38px!important;padding:4px 6px!important;font-size:14px!important;gap:4px;line-height:1.25}
 .ch3 .chip span svg{width:18px;height:18px}
 .ch3 .chip.full{grid-column:1/-1}
-.vbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .vbar>*{width:100%;margin:0!important;justify-content:center;border-radius:10px!important;min-height:40px!important;padding:4px!important;font-size:14px!important}
 .save{flex-direction:column;align-items:center!important;gap:6px!important;padding:8px 16px!important}
 .save .st{text-align:center;min-width:0!important}
@@ -825,6 +830,8 @@ svg.bi,svg.bi *,.updbar>svg{pointer-events:none}
       </div>
       <div class="fld" id="reasonWrap"><label for="f-reason">سبب تغيير التفسير</label><input type="text" id="f-reason" data-k="reason" placeholder="مثال: لا مداميك منتظمة، والحجارة بلا ملاط"></div>
     </div>
+
+    <div class="sec"><h3>أعداد اللقى</h3><div id="fcnt"></div></div>
 
     <div class="sec">
       <h3>ما خرج من الظاهرة</h3>
@@ -1374,7 +1381,17 @@ function renderRail(){
     <span class="mt"><span class="ltr">${esc(f.level||'بلا مستوى')}</span>${chg(f)?'<span class="tag rub">تغيّر التفسير</span>':''}${fl.has(f.no)?'<span class="tag flag">راجع المستوى</span>':''}${apTag(f)}</span></button></li>`).join('');
 }
 
-function renderForm(){
+const CNT0=['فخار','عظام','أصداف','حجر'];let cntOpen=false;
+function cntOf(f){f.cnt=f.cnt||{};return f.cnt}
+function cntTxt(f){const c=(f&&f.cnt)||{},k=Object.keys(c).filter(x=>c[x]>0);return k.length?L(`المجموع ${k.reduce((a,x)=>a+c[x],0)}: `,`Total ${k.reduce((a,x)=>a+c[x],0)}: `)+k.map(x=>`${L(x,DICT[x]||x)} ${c[x]}`).join(L('، ',', ')):''}
+function renderCnt(){const b=$('fcnt'),f=cur();if(!b||!f)return;const c=cntOf(f),keys=[...new Set([...CNT0,...Object.keys(c)])],tot=keys.reduce((a,k)=>a+(c[k]||0),0);
+  b.innerHTML=`<button type="button" class="cntsum" id="cntTog"><span><b>${tot?L(`المجموع ${tot}`,`Total ${tot}`):L('لم تُعدّ اللقى بعد','No finds counted yet')}</b>${tot?`<small>${esc(cntTxt(f).replace(/^[^:]+: /,''))}</small>`:''}</span><i>${cntOpen?'▾':'◂'}</i></button>
+  ${cntOpen?`<div class="cntrows">${keys.map(k=>`<div class="fnd"><span>${esc(L(k,DICT[k]||k))}</span><div class="st"><button type="button" data-cm="${esc(k)}" aria-label="${L('أنقص','Less')}">−</button><b>${c[k]||0}</b><button type="button" data-cp="${esc(k)}" aria-label="${L('زِد','More')}">+</button></div></div>`).join('')}<div class="cntadd"><input id="cntNew" placeholder="${L('نوع آخر','Another kind')}"><button type="button" class="btn ghost" id="cntAdd">${L('أضف','Add')}</button></div></div>`:''}`}
+document.addEventListener('click',e=>{const t=e.target.closest('#cntTog,[data-cm],[data-cp],#cntAdd');if(!t||!t.closest('#fcnt'))return;const f=cur();if(!f||S.ro)return;const c=cntOf(f);
+  if(t.id==='cntTog'){cntOpen=!cntOpen;renderCnt();return}
+  if(t.id==='cntAdd'){const v=$('cntNew').value.trim();if(v&&!(v in c))c[v]=0;persist();renderCnt();return}
+  const k=t.dataset.cm||t.dataset.cp;c[k]=Math.max(0,(c[k]||0)+(t.dataset.cp?1:-1));persist();renderCnt()});
+function renderForm(){setTimeout(renderCnt,0);
   const f=cur();
   $('ttl').textContent=L('التقرير اليومي، ظاهرة ','Daily report, feature ')+f.no;
   document.querySelectorAll('[data-k]').forEach(el=>{el.value=f[el.dataset.k]??''});
@@ -1561,7 +1578,7 @@ function renderRep(){const P=S.project,D=S.repDay,F=S.features.filter(f=>f.date=
   <h2>${L('3. وصف الظواهر','3. Feature descriptions')}</h2>`;
   F.forEach(f=>{const dm=DIMS.map(([k,t])=>{const a=f.dims[k+'-min'],b=f.dims[k+'-max'];return a||b?L(t,DICT[t]||t)+' '+esc(a||'')+(a&&b?L(' إلى ',' to '):'')+esc(b||'')+L(' م',' m'):''}).filter(Boolean),ph=(photos[f.no]||[]).map(x=>esc(x.n)),fi=['a','g','s'].flatMap(k=>f[k].map(it=>`<span class="ltr">${code(k,it)}</span> ${esc(it.t)}`));
     h+=`<h3>${L('ظاهرة','Feature')} ${f.no}${natL(f)?sep+natL(f):''}${f.date?sep+fmtD(f.date):''}</h3><dl>
-    <dt>${L('الوصف','Description')}</dt><dd>${v(f.desc)}</dd>
+    <dt>${L('الوصف','Description')}</dt><dd>${v(f.desc)}</dd>${f.type&&String(f.type).trim()?`<dt>${L('ملاحظات','Notes')}</dt><dd>${esc(f.type)}</dd>`:''}${cntTxt(f)?`<dt>${L('أعداد اللقى','Find counts')}</dt><dd>${esc(cntTxt(f))}</dd>`:''}
     <dt>${L('المكان والمتاخم','Location and adjoining')}</dt><dd>${v(f.loc)}${f.adj?sep+L('تتاخمها ','adjoining ')+esc(f.adj):''}</dd>
     <dt>${L('المستوى','Level')}</dt><dd>${f.level?`<span class="ltr">${esc(f.level)}</span>${L(' م',' m')}`:na}</dd>
     <dt>${L('المنهجية','Methodology')}</dt><dd>${f.method.length?f.method.map(m=>{const t=(METHOD.find(x=>x[0]===m)||[])[1];return L(t,DICT[t]||t)}).join(sep):na}</dd>
@@ -2582,7 +2599,7 @@ function renderGridUI(){const box=$('gridUI');if(!box)return;const b=areaBox(),g
     (opts.length?`<div class="mrow" style="justify-content:flex-start"><div class="fld" style="min-width:220px"><label for="gsize">مقاس المربع</label><select id="gsize">${opts.map(o=>`<option value="${o.s}" ${o.s===sug?'selected':''}>${szTxt(o.s)} ${L(`، نحو ${o.n} مربع`,`, about ${o.n} squares`)}${o.s===sug?L(' (المقترح)',' (suggested)'):''}</option>`).join('')}</select></div><button class="btn" type="button" id="gMake" style="align-self:flex-end">أنشئ شبكة المسح</button></div>`:`<p class="drnote">${L('المنطقة صغيرة أو كبيرة جداً على شبكة مربعات.','The area is too small or too large for a grid.')}</p>`);return}
   const me=geoLast,cur=me&&cellAt(me.lon,me.lat),done=Object.keys(g.done).length;
   box.innerHTML=`<p class="drnote">${L(`شبكة مربعات ${szTxt(g.size)}، فيها ${g.cells.length} مربع. مُسح منها ${done}.`,`A grid of ${szTxt(g.size)} squares, ${g.cells.length} in all. ${done} surveyed.`)} ${(()=>{const cc=cellCounts(),wi=Object.keys(cc).length,em=Object.keys(g.done).filter(id=>!cc[id]).length;return L(`مربعات فيها مواقع ${wi}، ومربعات ممسوحة فارغة ${em}.`,`Squares with sites: ${wi}. Surveyed squares with no sites: ${em}.`)})()}</p>
-    ${false&&cur?`<div class="curcell"><b>${L('أنت في مربع المسح ','You are in survey square ')}<span class="ltr">${cur}</span></b><span>${(n=>n?L(n===1?'فيه موقع واحد':n===2?'فيه موقعان':`فيه ${n} مواقع`,`${n} sites in it`):L('لا مواقع مسجلة فيه','No sites recorded in it'))(cellCounts()[cur]||0)}${cellCounts()[cur]?'<br>'+typeTxt(cellTypes(cur)):''}</span>${g.done[cur]?`<span>${L('مُسح ','Surveyed ')+esc(g.done[cur].by||'')+L('، ',', ')+fmtTime(g.done[cur].at)}</span><button class="btn ghost" type="button" data-gundo="${cur}">${L('ألغِ التأشير','Undo')}</button>`:`<button class="btn" type="button" data-gdone="${cur}">${L('تم مسح هذا المربع','This square is surveyed')}</button>`}</div>`:me?`<p class="drnote">${L('أنت خارج شبكة المسح.','You are outside the survey grid.')}</p>`:''}
+    ${false?`<div class="curcell"><b>${L('أنت في مربع المسح ','You are in survey square ')}<span class="ltr">${cur}</span></b><span>${(n=>n?L(n===1?'فيه موقع واحد':n===2?'فيه موقعان':`فيه ${n} مواقع`,`${n} sites in it`):L('لا مواقع مسجلة فيه','No sites recorded in it'))(cellCounts()[cur]||0)}${cellCounts()[cur]?'<br>'+typeTxt(cellTypes(cur)):''}</span>${g.done[cur]?`<span>${L('مُسح ','Surveyed ')+esc(g.done[cur].by||'')+L('، ',', ')+fmtTime(g.done[cur].at)}</span><button class="btn ghost" type="button" data-gundo="${cur}">${L('ألغِ التأشير','Undo')}</button>`:`<button class="btn" type="button" data-gdone="${cur}">${L('تم مسح هذا المربع','This square is surveyed')}</button>`}</div>`:''}
     <div class="fld" style="max-width:320px"><label for="gFilter">${L('أبرز المربعات التي فيها','Highlight squares that contain')}</label><select id="gFilter"><option value="">${L('كل الأنواع','All types')}</option>${Object.keys(SNAT).map(k=>`<option ${k===gridFilter?'selected':''}>${k}</option>`).join('')}</select></div>
     <button class="btn redb wide" type="button" id="gReset2">${L('احذف الشبكة وأعد إنشاءها','Delete the grid and make it again')}</button>`}
 function wireGridUI(){
@@ -2630,8 +2647,8 @@ const chipsN=(name,list,sel)=>`<label class="chip full"><input type="checkbox" n
 const chipsM=(name,list,sel,multi)=>list.map((v,i)=>`<label class="chip"><input type="${multi?'checkbox':'radio'}" name="${name}" id="${name}-${i}" value="${esc(v)}" ${(multi?sel.includes(v):sel===v)?'checked':''}><span>${esc(L(v,DICT[v]||v))}</span></label>`).join('');
 function renderImpStatus(){const V=S.survey||{},n=(V.areas||[]).length,b=(V.pts||[]).filter(p=>p.blg).length,o=(typeof oldPts==='function'?oldPts().length:0),ok=(t)=>`<span class="ok">✓ ${t}</span>`,no=`<span>${L('لم يُدرج','Not added')}</span>`;
   const w=(k,one,two,many)=>k===1?one:k===2?two:k<=10?`${k} ${many}`:`${k} ${many}`;
-  if($('stPlan'))$('stPlan').innerHTML=n?ok(L(w(n,'منطقة واحدة','منطقتان','مناطق'),`${n} area(s)`)+(V.file?` · <bdi>${esc(V.file)}</bdi>`:'')):no;
-  if($('stBlg'))$('stBlg').innerHTML=b?ok(L(w(b,'بلاغ واحد','بلاغان','بلاغات'),`${b} report(s)`)+(V.blgFile?` · <bdi>${esc(V.blgFile)}</bdi>`:'')):no;
+  if($('stPlan'))$('stPlan').innerHTML=n?ok(L(w(n,'منطقة واحدة','منطقتان','مناطق'),`${n} area(s)`)+(V.file?`<br><bdi>${esc(V.file)}</bdi>`:'')):no;
+  if($('stBlg'))$('stBlg').innerHTML=b?ok(L(w(b,'بلاغ واحد','بلاغان','بلاغات'),`${b} report(s)`)+(V.blgFile?`<br><bdi>${esc(V.blgFile)}</bdi>`:'')):no;
   if($('stOld'))$('stOld').innerHTML=o?ok(L(w(o,'موقع واحد','موقعان','مواقع'),`${o} site(s)`)):no;
   const f=$('impFold');if(f&&!f.dataset.t){f.dataset.t=1;f.open=!n}}
 function sitesSheet(){const L0=sites().slice().sort((a,b)=>a.no-b.no),sup=S.role!=='srv';
@@ -3007,7 +3024,7 @@ function oldVerHTML(){const P=oldPts();if(!P.length)return '';const V=P.filter(p
 
 const BI={pinplus:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><path d="M12 6.5v6M9 9.5h6"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',image:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',check:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',route:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',download:'<path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',login:'<path d="M14 4h5v16h-5M4 12h11m-4-4 4 4-4 4"/>',sheet:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',word:'<path d="M6 3h9l4 4v14H6z"/><path d="m9 11 1.5 6 1.5-4 1.5 4 1.5-6"/>',upload:'<path d="M12 20V9m-5 5 5-5 5 5M5 4h14"/>',drone:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8 8 2.5 2.5m5.5-2.5-2.5 2.5M8 16l2.5-2.5M16 16l-2.5-2.5"/><rect x="10" y="10" width="4" height="4" rx="1"/>',plus:'<path d="M12 5v14M5 12h14"/>',file:'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/>'};
 const bi=k=>`<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">${BI[k]||''}</svg>`;
-const APP_VER='0.9.4';
+const APP_VER='0.9.5';
 const BIMAP=[[['صور من كاميرا خارجية','Photos from a camera'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['استيراد صور','Import photos'],'image'],[['صوّر','Photo'],'camera'],[['موقع جديد','New site'],'pinplus'],[['تم مسح المربع','Square surveyed'],'check'],[['سجّل مساري','ابدأ تسجيل مساري','Record my track','Start recording'],'route'],[['أوقف','Stop'],'route'],[['تصدير Excel','Export Excel','Excel'],'sheet'],[['تصدير Word','Export Word','Word'],'word'],[['تصدير Shapefile','Shapefile'],'file'],[['دخول','Sign in'],'login'],[['استيراد صور','Import photos'],'image'],[['استيراد صور درون','Import drone photos'],'drone'],[['إدراج','Add '],'upload'],[['حفظ','احفظ','Save'],'check'],[['تسجيل جديد','Register'],'plus']];
 function addBi(root){(root||document).querySelectorAll('.btn,.filebtn,.fc-btn').forEach(b=>{if(b.querySelector(':scope>svg'))return;const t=b.textContent.trim();const m=BIMAP.find(([ks])=>ks.some(k=>t.startsWith(k)));if(m)b.insertAdjacentHTML('afterbegin',bi(t.includes('درون')||/drone/i.test(t)?'drone':m[1]))})}
 {let biT=0;new MutationObserver(()=>{if(biT)return;biT=requestAnimationFrame(()=>{biT=0;addBi()})}).observe(document.documentElement,{childList:true,subtree:true});addEventListener('DOMContentLoaded',()=>addBi())}
